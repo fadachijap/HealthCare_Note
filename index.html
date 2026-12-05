@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0f6e6e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="健康ノート">
+<meta name="apple-mobile-web-app-title" content="健康ノート v3.3">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<title>健康ノート</title>
+<title>健康ノート v3.3</title>
 <style>
 :root{--ink:#1d2a33;--sub:#56646e;--line:#d0d9de;--bg:#f3f6f7;--card:#fff;--accent:#0f6e6e;--accent-soft:#e2f1f0;
 --hi:#fde4df;--hi-ink:#a8321d;--lo:#e0ebfb;--lo-ink:#1f4f9c;--warn:#7a4f00;--warn-bg:#fff4d6;--fs:17px}
@@ -18,6 +18,7 @@ html{font-size:var(--fs)}
 body{margin:0;font-family:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-text-size-adjust:100%}
 header{background:var(--accent);color:#fff;padding:.5rem .9rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 header h1{font-size:1.15rem;margin:0 auto 0 0;font-weight:700}
+header h1 .ver{font-size:.78rem;font-weight:400;background:rgba(255,255,255,.18);padding:.05rem .45rem;border-radius:1rem;margin-left:.35rem;vertical-align:.08rem}
 header select{font-size:1rem;max-width:11rem}
 #cloud{font-size:.8rem;opacity:.95}
 nav{display:flex;background:#0b5858;position:sticky;top:0;z-index:20}
@@ -131,16 +132,6 @@ nav button.on{color:var(--accent);background:#fff;border-bottom-color:var(--acce
 .taglist{display:flex;flex-wrap:wrap;gap:.4rem;min-height:2rem;align-items:center}
 .tag{background:var(--accent-soft);color:#0b4f4f;border-radius:8px;padding:.25rem .3rem .25rem .7rem;display:inline-flex;align-items:center;gap:.3rem}
 .tag button{border:0;background:none;color:#0b4f4f;font-size:1.2rem;cursor:pointer;padding:0 .4rem;line-height:1}
-.medrow{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;background:var(--accent-soft);border-radius:8px;padding:.45rem .7rem;margin-bottom:.4rem}
-.medrow b{color:#0b4f4f}
-.medrow label{font-size:.85rem;color:var(--sub)}
-.medrow input[type=date]{font-size:.95rem;padding:.2rem .3rem}
-.medrow .x{border:0;background:none;font-size:1.2rem;cursor:pointer;color:#0b4f4f;padding:0 .3rem;line-height:1}
-.symrow{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;border:1px solid #d5dde1;border-radius:8px;padding:.45rem .7rem;margin-bottom:.4rem}
-.symrow .st{margin-left:auto;display:inline-flex;gap:.3rem;align-items:center}
-.symrow .stb{border:1.5px solid #8fa3ad;background:#fff;border-radius:2rem;padding:.15rem .7rem;cursor:pointer;min-height:2rem}
-.symrow .stb.on{background:var(--accent-soft);border-color:var(--accent);color:#0b4f4f;font-weight:700}
-.symrow .x{border:0;background:none;font-size:1.2rem;cursor:pointer;padding:0 .3rem;line-height:1}
 #dayStrip{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin-top:.7rem}
 #dayStrip button{border:1.5px solid #8fa3ad;border-radius:10px;background:#fff;color:var(--ink);padding:.35rem 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.3;min-width:0}
 #dayStrip button b{font-size:1.1rem}#dayStrip button span{font-size:.8rem;color:var(--sub)}#dayStrip button i{font-style:normal;color:var(--accent);height:1rem;font-size:.7rem}
@@ -165,7 +156,23 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
 .hbar{display:grid;grid-template-columns:9rem 1fr 3.5rem;gap:.6rem;align-items:center;margin:.35rem 0}
 .hbar div{background:#e8edf0;border-radius:6px;height:1.1rem;overflow:hidden}.hbar i{display:block;height:100%;background:var(--accent)}
 .hbar b{text-align:right}
+.docpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.5rem 0}
+.docpick label{display:flex;flex-direction:column;gap:.2rem;font-size:.82rem}
+.docpick select{width:100%;font-size:.9rem;padding:.35rem .45rem}
+.supp-list{display:flex;flex-direction:column;gap:.65rem;margin-bottom:.6rem}
+.supp-item{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:9px;padding:.7rem .85rem;background:#fbfdfd}
+.supp-head{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.35rem}
+.supp-head b{font-size:1.05rem;margin-right:auto}
+.supp-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 .35rem}
+.supp-badge{display:inline-block;background:var(--accent-soft);color:#0b4f4f;border-radius:6px;padding:.15rem .55rem;font-size:.88rem;font-weight:700}
+.supp-effect{font-size:.93rem;margin:.2rem 0}
+.supp-warn{background:var(--warn-bg);color:var(--warn);border-radius:7px;padding:.35rem .6rem;margin-top:.35rem;font-size:.88rem}
+.supp-form p{margin:.45rem 0}
+.supp-form label{display:block;font-size:.88rem;color:var(--sub);margin-bottom:.15rem}
+.supp-form input[type=text],.supp-form textarea{width:100%}
+.supp-rev{border:1px solid var(--line);border-radius:8px;padding:.65rem .75rem;margin:.55rem 0;background:#fbfdfd}
 @media(max-width:900px){
+ .docpick{grid-template-columns:repeat(2,minmax(0,1fr))}
  #modebar button{font-size:.85rem}#modebar button b{font-size:.95rem;display:block}
  nav{background:#0b5858;border:0}nav button{color:#cfe6e5}nav button.on{color:#fff;background:#0f6e6e;border-top-color:#ffd166}
  .slot>b{width:100%}
@@ -177,7 +184,7 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
 </head>
 <body>
 <header>
-  <h1>健康ノート</h1>
+  <h1>健康ノート <span class="ver">v3.3</span></h1>
   <select id="person" aria-label="対象者"></select>
   <span id="cloud"></span>
   <button class="btn" id="gear" style="min-height:2.2rem;padding:.25rem .7rem">⚙ 設定</button>
@@ -245,21 +252,11 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
     <h2>いま、かかっている病気</h2>
     <p class="muted">あてはまるものを押して選びます（もう一度押すと外れます）。</p>
     <div class="chips" id="condChips"></div>
-    <div style="margin-top:1rem">
-      <b>気になる症状の記録</b>
-      <p class="muted">気になる症状を書いて「追加」を押すと、その日の日付で記録されます。前の記録は消えず、あとから「まだある／なくなった」を付けられます。</p>
-      <div class="row">
-        <input type="text" id="symInput" placeholder="例：ひざの痛み、めまい" style="flex:1;min-width:10rem">
-        <button class="btn" id="symAdd">追加</button>
-        <button class="btn" id="symToggle">これまでの症状を見る</button>
-      </div>
-      <div id="symList" style="display:none;margin-top:.5rem"></div>
-    </div>
+    <div class="row" style="margin-top:.5rem"><label style="flex:1">そのほかの病気・気になる症状<br><input type="text" id="condOther" style="width:100%" placeholder="例：逆流性食道炎、ひざの痛み"></label></div>
   </div>
   <div class="card">
     <h2>飲んでいる薬</h2>
-    <div id="medList"></div>
-    <p class="muted">始めた日・やめた日は、あとからでも入れられます。やめた日が空欄のものは「服用中」として記録されます。</p>
+    <div class="taglist" id="medList"></div>
     <div class="row" style="margin-top:.5rem">
       <input type="text" id="medInput" placeholder="薬の名前" style="flex:1;min-width:10rem">
       <button class="btn" id="medAdd">追加</button>
@@ -267,6 +264,16 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
       <input type="file" id="medFile" accept="image/*" capture="environment" style="display:none">
     </div>
     <p class="muted" id="medState">薬の箱・シート・薬の袋・お薬手帳を撮ると、AIが薬の名前を読み取ります。</p>
+  </div>
+  <div class="card">
+    <h2>飲んでいるサプリメント</h2>
+    <div id="suppList"></div>
+    <div class="row" style="margin-top:.5rem">
+      <button class="btn primary" id="suppPhoto">📷 スクショ・写真から読み取る</button>
+      <button class="btn" id="suppAddBtn">＋ 手入力で追加</button>
+      <input type="file" id="suppFile" accept="image/*" multiple style="display:none">
+    </div>
+    <p class="muted" id="suppState">通販サイトの商品画面や購入履歴のスクリーンショット、サプリのパッケージ写真から、名前・機能・注意点・1回の個数・服用時間をAIが読み取ります（複数枚まとめて選べます）。</p>
   </div>
   <div class="card">
     <h2>健康のために行っていること</h2>
@@ -278,19 +285,35 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
     </div>
     <p class="muted">ここに入れたものは、「毎日の健康記録」で行った日に ✓ を付けられます。</p>
   </div>
-  <div class="row"><button class="btn primary big" id="healthSave">この内容で保存する</button><span class="muted">ここの内容は、AIに相談するときに一緒に伝えます。</span></div>
+  <div class="row" style="margin-bottom:1.1rem"><button class="btn primary big" id="healthSave">この内容で保存する</button><span class="muted">ここの内容は、AIに相談するときに一緒に伝えます。</span></div>
+  <div class="card noprint" id="suppAskCard">
+    <h2>💊 サプリの服用について先生に相談する</h2>
+    <p class="muted" style="margin-top:0">相談する4人の先生を選ぶ <button class="link" data-docreset="1">初期設定に戻す</button></p>
+    <div class="docpick" id="sDocPick"></div>
+    <label style="display:block;margin-top:.6rem">サプリについて聞きたいこと・気になっていること<br>
+      <textarea id="sConcern" rows="3" placeholder="例：今飲んでいるサプリの組み合わせや飲み合わせに問題はないか？朝・昼・夜のタイミングや食前・食後の飲み方は適切か？"></textarea>
+    </label>
+    <div class="row" style="margin-top:.6rem">
+      <button class="btn primary big" id="sAskAll">選んだ4人の先生全員に聞く</button>
+      <label><input type="checkbox" id="sUsePrev" checked> 前回の回答も踏まえて聞く</label>
+    </div>
+    <p class="muted"><span class="ainote"></span>　サプリ一覧・飲んでいる薬・病気・直近の特定健診結果・上の内容をAIに送ります。お名前は送りません。</p>
+  </div>
+  <div class="docgrid two" id="sAskGrid"></div>
 </section>
 
 <!-- ============ AIに相談（特定健診） ============ -->
 <section id="tab-y-ask">
   <div class="card noprint">
-    <h2>特に今気になる点</h2>
+    <h2>相談する4人の先生を選ぶ <button class="link" data-docreset="1">初期設定に戻す</button></h2>
+    <div class="docpick" id="yDocPick"></div>
+    <h2 style="margin-top:.7rem">特に今気になる点</h2>
     <textarea id="yConcern" rows="4" placeholder="例：最近おなかが張る。血圧とコレステロールが毎年高めで、薬を飲まずに下げる方法を知りたい。"></textarea>
     <div class="row" style="margin-top:.6rem">
-      <button class="btn primary big" id="yAskAll">4人の先生全員に聞く</button>
+      <button class="btn primary big" id="yAskAll">選んだ4人の先生全員に聞く</button>
       <label><input type="checkbox" id="yUsePrev" checked> 前回の回答も踏まえて聞く</label>
     </div>
-    <p class="muted"><span class="ainote"></span>　健診データ・健康状態・上の内容をAIに送ります。お名前は送りません。</p>
+    <p class="muted"><span class="ainote"></span>　健診データ・健康状態（サプリ含む）・上の内容をAIに送ります。お名前は送りません。</p>
   </div>
   <div class="docgrid two" id="yAskGrid"></div>
 </section>
@@ -334,14 +357,16 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
 </section>
 <section id="tab-d-ask">
   <div class="card noprint">
-    <h2>気になっていること・心配なこと・先生に相談したいこと</h2>
+    <h2>相談する4人の先生を選ぶ <button class="link" data-docreset="1">初期設定に戻す</button></h2>
+    <div class="docpick" id="dDocPick"></div>
+    <h2 style="margin-top:.7rem">気になっていること・心配なこと・先生に相談したいこと</h2>
     <textarea id="dConcern" rows="4" placeholder="例：朝の血圧が高い日が続いている。夕食後に血糖値が上がりやすい気がする。"></textarea>
     <div class="row" style="margin-top:.6rem">
-      <button class="btn primary big" id="dAskAll">4人の先生全員に聞く</button>
+      <button class="btn primary big" id="dAskAll">選んだ4人の先生全員に聞く</button>
       <label>伝える記録 <select id="dDays"><option value="7">この1週間</option><option value="14">この2週間</option><option value="28" selected>この4週間</option><option value="56">この8週間</option></select></label>
       <label><input type="checkbox" id="dUsePrev" checked> 前回の回答も踏まえて聞く</label>
     </div>
-    <p class="muted"><span class="ainote"></span>　毎日の記録・健康状態・特定健診の結果（直近3回）・上の内容をAIに送ります。お名前は送りません。</p>
+    <p class="muted"><span class="ainote"></span>　毎日の記録・健康状態（サプリ含む）・特定健診の結果（直近3回）・上の内容をAIに送ります。お名前は送りません。</p>
   </div>
   <div class="docgrid two" id="dAskGrid"></div>
 </section>
@@ -396,13 +421,13 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
     <button class="btn danger" id="wipeBtn">この端末のデータとキーを消す</button>
     <p class="muted">端末を手放すときに使います。スプレッドシート側のデータは消えません。</p>
   </div>
-  <p class="muted">健康ノート 第3.2版（HelthChk_Yearly_v3）　AIの回答は医師の診断ではありません。</p>
+  <p class="muted">健康ノート v3.3（HelthChk_Yearly_v3）　AIの回答は医師の診断ではありません。</p>
 </section>
 </main>
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
 <script>
 "use strict";
-const CATALOG={"items": [{"name": "身長", "group": "身体計測", "unit": "cm", "ref": "—", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "身長です。加齢による低下は骨や姿勢の変化の目安になります。", "custom": false}, {"name": "体重", "group": "身体計測", "unit": "kg", "ref": "—", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "体重の年次変化を確認します。", "custom": false}, {"name": "腹囲", "group": "身体計測", "unit": "cm", "ref": "男性85未満", "lo": null, "hi": 85, "hi_excl": true, "intl": "男性94未満 (WHO)", "desc": "へその高さの腹囲。内臓脂肪の蓄積を推定する指標です。", "custom": false}, {"name": "BMI", "group": "身体計測", "unit": "", "ref": "18.5以上24.9未満", "lo": 18.5, "hi": 24.9, "hi_excl": true, "intl": "18.5〜24.9 (WHO)", "desc": "体重(kg)÷身長(m)²で求める体格指数です。", "custom": false}, {"name": "収縮期血圧", "group": "血圧", "unit": "mmHg", "ref": "130未満", "lo": null, "hi": 130, "hi_excl": true, "intl": "140未満 (WHO)", "desc": "心臓が収縮したとき（上）の血圧です。", "custom": false}, {"name": "拡張期血圧", "group": "血圧", "unit": "mmHg", "ref": "85未満", "lo": null, "hi": 85, "hi_excl": true, "intl": "90未満 (WHO)", "desc": "心臓が拡張したとき（下）の血圧です。", "custom": false}, {"name": "中性脂肪(空腹時)", "group": "脂質代謝", "unit": "mg/dL", "ref": "150未満", "lo": null, "hi": 150, "hi_excl": true, "intl": "—", "desc": "空腹時採血の中性脂肪。糖質・アルコール・脂質の摂り過ぎで上がります。", "custom": false}, {"name": "中性脂肪(随時)", "group": "脂質代謝", "unit": "mg/dL", "ref": "175未満", "lo": null, "hi": 175, "hi_excl": true, "intl": "—", "desc": "食後など随時採血の中性脂肪です。", "custom": false}, {"name": "HDLコレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "40以上", "lo": 40, "hi": null, "hi_excl": false, "intl": "—", "desc": "いわゆる善玉コレステロール。低いと動脈硬化のリスクが上がります。", "custom": false}, {"name": "LDLコレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "120未満", "lo": null, "hi": 120, "hi_excl": true, "intl": "—", "desc": "いわゆる悪玉コレステロール。高いと動脈硬化のリスクが上がります。", "custom": false}, {"name": "総コレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "140〜199", "lo": 140, "hi": 199, "hi_excl": false, "intl": "—", "desc": "血液中のコレステロールの総量です。", "custom": false}, {"name": "AST(GOT)", "group": "肝機能", "unit": "U/L", "ref": "30以下", "lo": null, "hi": 30, "hi_excl": false, "intl": "—", "desc": "肝臓・心筋・筋肉に含まれる酵素。細胞が傷むと上がります。", "custom": false}, {"name": "ALT(GPT)", "group": "肝機能", "unit": "U/L", "ref": "30以下", "lo": null, "hi": 30, "hi_excl": false, "intl": "—", "desc": "主に肝臓に含まれる酵素。脂肪肝などで上がります。", "custom": false}, {"name": "γ-GT", "group": "肝機能", "unit": "U/L", "ref": "50以下", "lo": null, "hi": 50, "hi_excl": false, "intl": "—", "desc": "飲酒や胆道の状態を反映する酵素です。", "custom": false}, {"name": "血清アルブミン", "group": "肝機能", "unit": "g/dL", "ref": "3.9以上", "lo": 3.9, "hi": null, "hi_excl": false, "intl": "—", "desc": "肝臓で作られるたんぱく質。栄養状態の目安です。", "custom": false}, {"name": "空腹時血糖", "group": "糖代謝", "unit": "mg/dL", "ref": "100未満", "lo": null, "hi": 100, "hi_excl": true, "intl": "110未満 (WHO)", "desc": "空腹時の血液中のブドウ糖濃度です。", "custom": false}, {"name": "随時血糖", "group": "糖代謝", "unit": "mg/dL", "ref": "100未満", "lo": null, "hi": 100, "hi_excl": true, "intl": "—", "desc": "食事時間に関係なく測った血糖です。", "custom": false}, {"name": "HbA1c", "group": "糖代謝", "unit": "%", "ref": "5.6未満", "lo": null, "hi": 5.6, "hi_excl": true, "intl": "6.5未満 (WHO)", "desc": "過去1〜2か月の平均的な血糖状態を示します。", "custom": false}, {"name": "尿糖", "group": "糖代謝", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "尿中の糖。血糖が高いと陽性になります。", "custom": false}, {"name": "尿蛋白", "group": "腎機能", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "尿中のたんぱく。腎臓の障害で陽性になります。", "custom": false}, {"name": "尿潜血", "group": "腎機能", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "尿中の血液成分。腎臓や尿路の異常で陽性になります。", "custom": false}, {"name": "血清クレアチニン", "group": "腎機能", "unit": "mg/dL", "ref": "1.00以下", "lo": null, "hi": 1.0, "hi_excl": false, "intl": "—", "desc": "筋肉の老廃物。腎機能が下がると上がります。", "custom": false}, {"name": "eGFR", "group": "腎機能", "unit": "mL/min/1.73m²", "ref": "60.0以上", "lo": 60.0, "hi": null, "hi_excl": false, "intl": "—", "desc": "クレアチニン・年齢・性別から推算する腎臓のろ過能力です。", "custom": false}, {"name": "赤血球数", "group": "貧血・その他", "unit": "万/μL", "ref": "400〜539", "lo": 400, "hi": 539, "hi_excl": false, "intl": "—", "desc": "酸素を運ぶ赤血球の数です。", "custom": false}, {"name": "白血球数", "group": "貧血・その他", "unit": "/μL", "ref": "3100〜8400", "lo": 3100, "hi": 8400, "hi_excl": false, "intl": "—", "desc": "免疫を担う白血球の数。感染や炎症で増えます。", "custom": false}, {"name": "血色素量", "group": "貧血・その他", "unit": "g/dL", "ref": "13.1以上", "lo": 13.1, "hi": null, "hi_excl": false, "intl": "男性13.0以上 (WHO)", "desc": "ヘモグロビン量。低いと貧血です。", "custom": false}, {"name": "ヘマトクリット値", "group": "貧血・その他", "unit": "%", "ref": "38.5〜48.9", "lo": 38.5, "hi": 48.9, "hi_excl": false, "intl": "—", "desc": "血液中に占める赤血球の体積の割合です。", "custom": false}, {"name": "血小板数", "group": "貧血・その他", "unit": "万/μL", "ref": "14.5〜32.9", "lo": 14.5, "hi": 32.9, "hi_excl": false, "intl": "—", "desc": "出血を止める血小板の数です。", "custom": false}, {"name": "尿酸", "group": "痛風", "unit": "mg/dL", "ref": "2.1〜7.0", "lo": 2.1, "hi": 7.0, "hi_excl": false, "intl": "—", "desc": "プリン体の老廃物。高いと痛風や腎障害の原因になります。", "custom": false}, {"name": "フェリチン", "group": "追加検査", "unit": "ng/mL", "ref": "13〜277", "lo": 13, "hi": 277, "hi_excl": false, "intl": "—", "desc": "体内の貯蔵鉄の量。炎症や脂肪肝でも高くなります。", "custom": false}, {"name": "25OHビタミンD", "group": "追加検査", "unit": "ng/mL", "ref": "30.0以上で充足", "lo": 30.0, "hi": null, "hi_excl": false, "intl": "—", "desc": "体内のビタミンDの貯蔵量を示します。", "custom": false}], "doctors": [{"id": "ortho", "name": "オーソモレキュラー医", "icon": "🧬", "role": "オーソモレキュラー医学（分子栄養学）の医師", "focus": "栄養素の過不足（たんぱく質、ビタミンB群・D、鉄・フェリチン、亜鉛、マグネシウム等）、血糖変動、酸化・糖化・慢性炎症の観点から読み解き、食事と栄養補給を中心に助言する。"}, {"id": "standard", "name": "日本の標準的な医師", "icon": "🏥", "role": "日本の診療ガイドラインに沿って診療する内科医", "focus": "日本の各学会ガイドラインと特定健診の判定基準に基づき、受診勧奨・経過観察の区別、必要な追加検査、治療開始の目安、生活習慣の改善を助言する。"}, {"id": "preventive", "name": "予防医学の医師", "icon": "⏳", "role": "予防医学・抗加齢医学の医師", "focus": "心血管病・脳卒中・糖尿病・腎臓病・フレイルなど将来のリスクを数年単位の推移から評価し、運動、睡眠、食事、体組成、定期検査の計画を助言する。"}, {"id": "kampo", "name": "漢方医", "icon": "🌿", "role": "漢方・東洋医学の医師", "focus": "気血水・五臓・体質（証）の観点から検査値と自覚症状を読み解き、養生法、食養生、候補となる漢方処方の考え方を助言する。"}], "findings": ["心電図", "自覚症状", "既往歴", "服薬歴", "総合判定"]};
+const CATALOG={"items": [{"name": "身長", "group": "身体計測", "unit": "cm", "ref": "—", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "身長です。加齢による低下は骨や姿勢の変化の目安になります。", "custom": false}, {"name": "体重", "group": "身体計測", "unit": "kg", "ref": "—", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "体重の年次変化を確認します。", "custom": false}, {"name": "腹囲", "group": "身体計測", "unit": "cm", "ref": "男性85未満", "lo": null, "hi": 85, "hi_excl": true, "intl": "男性94未満 (WHO)", "desc": "へその高さの腹囲。内臓脂肪の蓄積を推定する指標です。", "custom": false}, {"name": "BMI", "group": "身体計測", "unit": "", "ref": "18.5以上24.9未満", "lo": 18.5, "hi": 24.9, "hi_excl": true, "intl": "18.5〜24.9 (WHO)", "desc": "体重(kg)÷身長(m)²で求める体格指数です。", "custom": false}, {"name": "収縮期血圧", "group": "血圧", "unit": "mmHg", "ref": "130未満", "lo": null, "hi": 130, "hi_excl": true, "intl": "140未満 (WHO)", "desc": "心臓が収縮したとき（上）の血圧です。", "custom": false}, {"name": "拡張期血圧", "group": "血圧", "unit": "mmHg", "ref": "85未満", "lo": null, "hi": 85, "hi_excl": true, "intl": "90未満 (WHO)", "desc": "心臓が拡張したとき（下）の血圧です。", "custom": false}, {"name": "中性脂肪(空腹時)", "group": "脂質代謝", "unit": "mg/dL", "ref": "150未満", "lo": null, "hi": 150, "hi_excl": true, "intl": "—", "desc": "空腹時採血の中性脂肪。糖質・アルコール・脂質の摂り過ぎで上がります。", "custom": false}, {"name": "中性脂肪(随時)", "group": "脂質代謝", "unit": "mg/dL", "ref": "175未満", "lo": null, "hi": 175, "hi_excl": true, "intl": "—", "desc": "食後など随時採血の中性脂肪です。", "custom": false}, {"name": "HDLコレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "40以上", "lo": 40, "hi": null, "hi_excl": false, "intl": "—", "desc": "いわゆる善玉コレステロール。低いと動脈硬化のリスクが上がります。", "custom": false}, {"name": "LDLコレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "120未満", "lo": null, "hi": 120, "hi_excl": true, "intl": "—", "desc": "いわゆる悪玉コレステロール。高いと動脈硬化のリスクが上がります。", "custom": false}, {"name": "総コレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "140〜199", "lo": 140, "hi": 199, "hi_excl": false, "intl": "—", "desc": "血液中のコレステロールの総量です。", "custom": false}, {"name": "AST(GOT)", "group": "肝機能", "unit": "U/L", "ref": "30以下", "lo": null, "hi": 30, "hi_excl": false, "intl": "—", "desc": "肝臓・心筋・筋肉に含まれる酵素。細胞が傷むと上がります。", "custom": false}, {"name": "ALT(GPT)", "group": "肝機能", "unit": "U/L", "ref": "30以下", "lo": null, "hi": 30, "hi_excl": false, "intl": "—", "desc": "主に肝臓に含まれる酵素。脂肪肝などで上がります。", "custom": false}, {"name": "γ-GT", "group": "肝機能", "unit": "U/L", "ref": "50以下", "lo": null, "hi": 50, "hi_excl": false, "intl": "—", "desc": "飲酒や胆道の状態を反映する酵素です。", "custom": false}, {"name": "血清アルブミン", "group": "肝機能", "unit": "g/dL", "ref": "3.9以上", "lo": 3.9, "hi": null, "hi_excl": false, "intl": "—", "desc": "肝臓で作られるたんぱく質。栄養状態の目安です。", "custom": false}, {"name": "空腹時血糖", "group": "糖代謝", "unit": "mg/dL", "ref": "100未満", "lo": null, "hi": 100, "hi_excl": true, "intl": "110未満 (WHO)", "desc": "空腹時の血液中のブドウ糖濃度です。", "custom": false}, {"name": "随時血糖", "group": "糖代謝", "unit": "mg/dL", "ref": "100未満", "lo": null, "hi": 100, "hi_excl": true, "intl": "—", "desc": "食事時間に関係なく測った血糖です。", "custom": false}, {"name": "HbA1c", "group": "糖代謝", "unit": "%", "ref": "5.6未満", "lo": null, "hi": 5.6, "hi_excl": true, "intl": "6.5未満 (WHO)", "desc": "過去1〜2か月の平均的な血糖状態を示します。", "custom": false}, {"name": "尿糖", "group": "糖代謝", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "尿中の糖。血糖が高いと陽性になります。", "custom": false}, {"name": "尿蛋白", "group": "腎機能", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "尿中のたんぱく。腎臓の障害で陽性になります。", "custom": false}, {"name": "尿潜血", "group": "腎機能", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "尿中の血液成分。腎臓や尿路の異常で陽性になります。", "custom": false}, {"name": "血清クレアチニン", "group": "腎機能", "unit": "mg/dL", "ref": "1.00以下", "lo": null, "hi": 1.0, "hi_excl": false, "intl": "—", "desc": "筋肉の老廃物。腎機能が下がると上がります。", "custom": false}, {"name": "eGFR", "group": "腎機能", "unit": "mL/min/1.73m²", "ref": "60.0以上", "lo": 60.0, "hi": null, "hi_excl": false, "intl": "—", "desc": "クレアチニン・年齢・性別から推算する腎臓のろ過能力です。", "custom": false}, {"name": "赤血球数", "group": "貧血・その他", "unit": "万/μL", "ref": "400〜539", "lo": 400, "hi": 539, "hi_excl": false, "intl": "—", "desc": "酸素を運ぶ赤血球の数です。", "custom": false}, {"name": "白血球数", "group": "貧血・その他", "unit": "/μL", "ref": "3100〜8400", "lo": 3100, "hi": 8400, "hi_excl": false, "intl": "—", "desc": "免疫を担う白血球の数。感染や炎症で増えます。", "custom": false}, {"name": "血色素量", "group": "貧血・その他", "unit": "g/dL", "ref": "13.1以上", "lo": 13.1, "hi": null, "hi_excl": false, "intl": "男性13.0以上 (WHO)", "desc": "ヘモグロビン量。低いと貧血です。", "custom": false}, {"name": "ヘマトクリット値", "group": "貧血・その他", "unit": "%", "ref": "38.5〜48.9", "lo": 38.5, "hi": 48.9, "hi_excl": false, "intl": "—", "desc": "血液中に占める赤血球の体積の割合です。", "custom": false}, {"name": "血小板数", "group": "貧血・その他", "unit": "万/μL", "ref": "14.5〜32.9", "lo": 14.5, "hi": 32.9, "hi_excl": false, "intl": "—", "desc": "出血を止める血小板の数です。", "custom": false}, {"name": "尿酸", "group": "痛風", "unit": "mg/dL", "ref": "2.1〜7.0", "lo": 2.1, "hi": 7.0, "hi_excl": false, "intl": "—", "desc": "プリン体の老廃物。高いと痛風や腎障害の原因になります。", "custom": false}, {"name": "フェリチン", "group": "追加検査", "unit": "ng/mL", "ref": "13〜277", "lo": 13, "hi": 277, "hi_excl": false, "intl": "—", "desc": "体内の貯蔵鉄の量。炎症や脂肪肝でも高くなります。", "custom": false}, {"name": "25OHビタミンD", "group": "追加検査", "unit": "ng/mL", "ref": "30.0以上で充足", "lo": 30.0, "hi": null, "hi_excl": false, "intl": "—", "desc": "体内のビタミンDの貯蔵量を示します。", "custom": false}], "doctors": [{"id": "ortho", "name": "オーソモレキュラー医", "icon": "🧬", "role": "オーソモレキュラー医学（分子栄養学）の医師", "focus": "栄養素の過不足（たんぱく質、ビタミンB群・D、鉄・フェリチン、亜鉛、マグネシウム等）、血糖変動、酸化・糖化・慢性炎症の観点から読み解き、食事と栄養補給を中心に助言する。"}, {"id": "standard", "name": "日本の標準的な医師", "icon": "🏥", "role": "日本の診療ガイドラインに沿って診療する内科医", "focus": "日本の各学会ガイドラインと特定健診の判定基準に基づき、受診勧奨・経過観察の区別、必要な追加検査、治療開始の目安、生活習慣の改善を助言する。"}, {"id": "preventive", "name": "予防医学の医師", "icon": "⏳", "role": "予防医学・抗加齢医学の医師", "focus": "心血管病・脳卒中・糖尿病・腎臓病・フレイルなど将来のリスクを数年単位の推移から評価し、運動、睡眠、食事、体組成、定期検査の計画を助言する。"}, {"id": "kampo", "name": "漢方医", "icon": "🌿", "role": "漢方・東洋医学の医師", "focus": "気血水・五臓・体質（証）の観点から検査値と自覚症状を読み解き、養生法、食養生、候補となる漢方処方の考え方を助言する。"}, {"id": "sports", "name": "スポーツ医学の医師", "icon": "🏃", "role": "スポーツ医学・運動療法の専門医", "focus": "筋力・心肺機能・関節や骨への負荷・運動処方・疲労回復・運動前後の栄養補給の観点から読み解き、安全で続けやすい運動計画と体調管理を助言する。"}, {"id": "geriatrics", "name": "老齢医療の医師", "icon": "🧓", "role": "老年内科・老齢医療の専門医", "focus": "加齢に伴う生理変化、フレイル・サルコペニア（筋力低下）、転倒・認知症予防、多剤併用（ポリファーマシー）や薬・サプリの整理の観点から、生活の質（QOL）を保つ現実的な助言をする。"}, {"id": "cardio", "name": "循環器内科の医師", "icon": "❤️", "role": "循環器内科の専門医", "focus": "血圧の日内変動、脈拍・不整脈、脂質、動脈硬化や心不全・脳卒中リスクの観点から読み解き、減塩や運動、受診の目安を具体的に助言する。"}, {"id": "diabetes", "name": "糖尿病・内分泌内科の医師", "icon": "🩸", "role": "糖尿病・代謝・内分泌内科の専門医", "focus": "空腹時・食後血糖の推移、HbA1c、インスリン抵抗性、脂質・体重管理、ホルモンの観点から読み解き、食べ方や運動の工夫を助言する。"}, {"id": "gastro", "name": "消化器・肝臓内科の医師", "icon": "🍽️", "role": "消化器・肝臓内科の専門医", "focus": "胃腸の働き、腸内環境、消化吸収、脂肪肝や肝機能（AST/ALT/γ-GT）の観点から読み解き、食事・飲酒・胃腸に負担の少ない服用の工夫を助言する。"}, {"id": "nephro", "name": "腎臓内科の医師", "icon": "💧", "role": "腎臓内科の専門医", "focus": "eGFR・血清クレアチニン・尿蛋白・尿酸や血圧の観点から腎臓を守る管理（減塩、水分、たんぱく質やミネラル・サプリの過剰摂取回避）を助言する。"}, {"id": "nutrition", "name": "管理栄養士・臨床栄養", "icon": "🥗", "role": "臨床栄養学に精通した管理栄養士", "focus": "日々の食事バランス、たんぱく質・食物繊維・ビタミン・ミネラルの過不足、食べ合わせや献立の工夫、サプリメントの補助的な活用法をわかりやすく助言する。"}, {"id": "sleep_mental", "name": "睡眠・心療内科の医師", "icon": "🌙", "role": "睡眠医療・心療内科の専門医", "focus": "睡眠の質、自律神経のバランス、ストレスや疲労、生活リズムの観点から検査値や体調を読み解き、休養と心身の整え方を助言する。"}, {"id": "pharmacist", "name": "薬剤師（服薬・サプリ専門）", "icon": "💊", "role": "臨床薬学とサプリメントに精通した薬剤師", "focus": "処方薬とサプリメントの飲み合わせ・相互作用、成分の重複や過剰摂取、吸収率や胃腸への負担を考慮した服用タイミング（食前・食後など）を専門的に助言する。"}], "findings": ["心電図", "自覚症状", "既往歴", "服薬歴", "総合判定"]};
 const DISCLAIMER="※このAI回答は医師による診断ではありません。治療や服薬の判断は必ず医療機関に相談してください。";
 const PROVIDERS=[{id:"gemini",name:"Gemini（Google）"},{id:"anthropic",name:"Claude（Anthropic）"},{id:"openai",name:"ChatGPT（OpenAI）"}];
 const CONDITIONS=["高血圧症","糖尿病","高血糖（糖尿病予備群）","脂質異常症（コレステロール・中性脂肪）","心臓の病気","脳卒中（脳梗塞・脳出血）","腎臓の病気","肝臓の病気","痛風・高尿酸血症","骨粗しょう症","貧血","がん","ぜんそく・肺の病気","不眠","便秘"];
@@ -420,20 +445,19 @@ const toDate=s=>{const a=s.split("-").map(Number);return new Date(a[0],a[1]-1,a[
 const addDays=(s,n)=>{const d=toDate(s);d.setDate(d.getDate()+n);return iso(d)};
 const monday=s=>addDays(s,-((toDate(s).getDay()+6)%7));
 const md_=s=>{const d=toDate(s);return `${d.getMonth()+1}/${d.getDate()}`};
-const fmtD=s=>{const d=toDate(s);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`};
 const wd=s=>WD[(toDate(s).getDay()+6)%7];
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){flash("この端末に保存できませんでした。ブラウザの保存容量か設定をご確認ください。","err",true);return false}}};
 
 /* ---------- データ ---------- */
-const blankPerson=name=>({id:newId(),name:name||"",birth_ym:"",sex:"男性",conditions:[],cond_other:"",symptoms:[],meds:[],habits:[],health_done:false,
-  concern:"",checkups:[],consultations:[],daily:{},daily_concern:"",daily_consults:[]});
+const blankPerson=name=>({id:newId(),name:name||"",birth_ym:"",sex:"男性",conditions:[],cond_other:"",meds:[],supps:[],habits:[],health_done:false,
+  concern:"",checkups:[],consultations:[],daily:{},daily_concern:"",daily_consults:[],supp_concern:"",supp_consults:[]});
 const strs=a=>Array.isArray(a)?[...new Set(a.map(x=>String(x||"").trim()).filter(Boolean))]:[];
-const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
-const medListOf=a=>{ const out=[]; for(const m of (Array.isArray(a)?a:[])){ const o=typeof m==="string"?{name:m,start:"",end:""}:(m&&typeof m==="object"?{name:String(m.name||""),start:String(m.start||""),end:String(m.end||"")}:null); if(!o) continue; o.name=o.name.trim(); o.start=isDate(o.start)?o.start:""; o.end=isDate(o.end)?o.end:""; if(o.name&&!out.some(x=>x.name===o.name)) out.push(o); } return out; };
-const symListOf=p=>{ if(Array.isArray(p.symptoms)) return p.symptoms.filter(s=>s&&String(s.text||"").trim()).map(s=>({id:String(s.id||newId()),text:String(s.text).trim(),date:isDate(s.date)?s.date:"",status:s.status==="gone"?"gone":"active"}));
-  const t=String(p.cond_other||"").trim(); return t?[{id:newId(),text:t,date:"",status:"active"}]:[]; };
+const normSupps=a=>Array.isArray(a)?a.filter(s=>s&&String(s.name||"").trim()).map(s=>({
+  id:String(s.id||newId()),name:String(s.name||"").trim(),effect:String(s.effect||"").trim(),
+  caution:String(s.caution||"").trim(),dose:String(s.dose||"").trim(),timing:String(s.timing||"").trim()
+})):[];
 const consults=a=>(a||[]).filter(c=>c&&c.answer).map(c=>({...c,id:String(c.id||newId())}));
 function normalize(d){
   if(!d||!Array.isArray(d.people)) return null;
@@ -442,15 +466,23 @@ function normalize(d){
   d.people=d.people.slice(0,MAX_PEOPLE).map(p=>{ const daily={};
     for(const [k,v] of Object.entries(p.daily||{})) if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==="object") daily[k]=v;
     return {id:String(p.id||newId()),name:String(p.name||""),birth_ym:String(p.birth_ym||p.birth_date||"").slice(0,7),sex:String(p.sex||"男性"),
-    conditions:strs(p.conditions),cond_other:"",symptoms:symListOf(p),meds:medListOf(p.meds),habits:strs(p.habits),health_done:!!p.health_done,
+    conditions:strs(p.conditions),cond_other:String(p.cond_other||""),meds:strs(p.meds),supps:normSupps(p.supps),habits:strs(p.habits),health_done:!!p.health_done,
     concern:String(p.concern||""),
     checkups:(p.checkups||[]).filter(c=>/^\d{4}-\d{2}-\d{2}$/.test(c.date)).map(c=>({date:c.date,facility:String(c.facility||""),values:{...(c.values||{})},findings:{...(c.findings||{})},notes:String(c.notes||""),source:String(c.source||"")})).sort((a,b)=>a.date<b.date?-1:1),
-    consultations:consults(p.consultations),daily,daily_concern:String(p.daily_concern||""),daily_consults:consults(p.daily_consults)}; });
+    consultations:consults(p.consultations),daily,daily_concern:String(p.daily_concern||""),daily_consults:consults(p.daily_consults),
+    supp_concern:String(p.supp_concern||""),supp_consults:consults(p.supp_consults)}; });
   if(!d.people.length) d.people=[blankPerson()];
   return d;
 }
+const DEFAULT_DOCS=["ortho","standard","preventive","kampo"];
 let DB=normalize(store.get(LS_DATA))||normalize({people:[]});
-let CFG=Object.assign({keys:{},provider:"",models:{},font:"m",gas:"",cloudRev:null,cloudDirty:false,lastBackup:"",pid:"",mode:"yearly"},store.get(LS_CFG)||{});
+let CFG=Object.assign({keys:{},provider:"",models:{},font:"m",gas:"",cloudRev:null,cloudDirty:false,lastBackup:"",pid:"",mode:"yearly",doctors:[...DEFAULT_DOCS]},store.get(LS_CFG)||{});
+const docById=id=>CATALOG.doctors.find(d=>d.id===id)||CATALOG.doctors[0];
+function selectedDocIds(){
+  const a=Array.isArray(CFG.doctors)&&CFG.doctors.length===4?CFG.doctors:DEFAULT_DOCS;
+  return a.map((id,i)=>CATALOG.doctors.some(d=>d.id===id)?id:DEFAULT_DOCS[i]);
+}
+const selectedDoctors=()=>selectedDocIds().map(docById);
 let pid=CFG.pid, draft=[], dirty=false, curTab="";
 const modelCache={}, askState={}, compareSel={};
 const saveCfg=()=>store.set(LS_CFG,CFG);
@@ -458,7 +490,7 @@ function saveDB(){ DB.updated_at=now(); store.set(LS_DATA,DB); if(CFG.gas){ CFG.
 const person=()=>DB.people.find(p=>p.id===pid)||DB.people[0];
 const ITEMS=()=>CATALOG.items.map(i=>({...i,...(DB.item_edits[i.name]||{})})).concat(DB.custom_items.map(i=>({...i,custom:true})));
 const itemOf=name=>ITEMS().find(i=>i.name===name);
-const isEmptyPerson=p=>!p.name&&!p.checkups.length&&!p.consultations.length&&!Object.keys(p.daily).length&&!p.daily_consults.length&&!p.meds.length&&!p.conditions.length&&!(p.symptoms||[]).length;
+const isEmptyPerson=p=>!p.name&&!p.checkups.length&&!p.consultations.length&&!Object.keys(p.daily).length&&!p.daily_consults.length&&!p.meds.length&&!p.supps.length&&!p.supp_consults.length&&!p.conditions.length;
 function judge(item,value){
   const t=String(value??"").trim(); if(!t||!item) return "";
   if((item.ref||"").startsWith("(-)")) return ["(-)","-","－","(－)","陰性"].includes(t)?"":"H";
@@ -478,7 +510,7 @@ function refresh(keepDraft){
   if(!DB.people.some(p=>p.id===pid)) pid=DB.people[0].id;
   CFG.pid=pid; saveCfg();
   const p=person();
-  if(!keepDraft){ draft=JSON.parse(JSON.stringify(p.checkups)); setDirty(false); $("yConcern").value=p.concern||""; $("dConcern").value=p.daily_concern||""; }
+  if(!keepDraft){ draft=JSON.parse(JSON.stringify(p.checkups)); setDirty(false); $("yConcern").value=p.concern||""; $("dConcern").value=p.daily_concern||""; $("sConcern").value=p.supp_concern||""; }
   document.documentElement.style.setProperty("--fs",{m:"17px",l:"20px",xl:"23px"}[CFG.font]||"17px");
   $("person").innerHTML=DB.people.map(q=>`<option value="${esc(q.id)}" ${q.id===pid?"selected":""}>${esc(q.name||"（お名前未入力）")}</option>`).join("");
   $("person").style.display=DB.people.length>1?"":"none";
@@ -488,7 +520,7 @@ function refresh(keepDraft){
   let yo=`<option value="">—</option>`; for(let y=thisYear;y>=1915;y--) yo+=`<option value="${y}" ${String(y)===by?"selected":""}>${y}年（${era(y)}年）</option>`;
   $("pYear").innerHTML=yo;
   $("pMonth").innerHTML=`<option value="">—</option>`+Array.from({length:12},(_,i)=>`<option value="${p2(i+1)}" ${p2(i+1)===bm?"selected":""}>${i+1}月</option>`).join("");
-  renderNav(); renderGuide(); renderData(); renderHealth(); renderAsk("y"); renderAsk("d"); renderCompare("y"); renderCompare("d"); renderWeek(); if(curTab==="d-graph") renderGraphs(); renderSettings(); renderCloud();
+  renderNav(); renderGuide(); renderData(); renderHealth(); renderDocPickers(); renderAsk("y"); renderAsk("d"); renderAsk("s"); renderCompare("y"); renderCompare("d"); renderWeek(); if(curTab==="d-graph") renderGraphs(); renderSettings(); renderCloud();
 }
 
 /* ---------- 画面の切り替え ---------- */
@@ -650,10 +682,25 @@ async function http(url,headers,body){
   return data;
 }
 function needKey(prov){ const k=CFG.keys[prov]; if(!k) throw new Error("AIのキーが入っていません。「設定」でキーを入れてください。"); return k; }
+const geminiVer=m=>{ const x=String(m||"").match(/^gemini-(\d+(?:\.\d+)?)-/); return x?parseFloat(x[1]):0; };
+const isGeminiFree=m=>/^gemini-\d+(?:\.\d+)?-flash(?:-lite)?(?:-preview)?$/.test(m)&&geminiVer(m)>=2;
+function sortGeminiModels(list){
+  const rank=m=>{
+    if(!isGeminiFree(m)) return [0,geminiVer(m),0,0];
+    const nonLite=/lite/.test(m)?0:1, stable=/preview/.test(m)?0:1;
+    return [1,nonLite,geminiVer(m),stable];
+  };
+  return [...list].sort((a,b)=>{
+    const ra=rank(a), rb=rank(b);
+    for(let i=0;i<ra.length;i++) if(ra[i]!==rb[i]) return rb[i]-ra[i];
+    return a<b?1:-1;
+  });
+}
 async function listModels(prov){
   const key=needKey(prov);
   if(prov==="gemini"){ const r=await http("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{"x-goog-api-key":key});
-    return (r.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")&&/gemini/.test(m.name)&&!/embedding|image|tts|audio|live|robotics|computer|omni/.test(m.name)).map(m=>m.name.split("/").pop()).sort().reverse(); }
+    const raw=(r.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")&&/gemini/.test(m.name)&&!/embedding|image|tts|audio|live|robotics|computer|omni/.test(m.name)).map(m=>m.name.split("/").pop());
+    return sortGeminiModels(raw); }
   if(prov==="anthropic"){ const r=await http("https://api.anthropic.com/v1/models?limit=100",{"x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}); return (r.data||[]).map(m=>m.id); }
   const r=await http("https://api.openai.com/v1/models",{"Authorization":"Bearer "+key});
   return (r.data||[]).map(m=>m.id).filter(id=>/^(gpt-|o\d|chatgpt)/.test(id)&&!/audio|realtime|tts|transcribe|image|search|instruct|embedding|codex/.test(id)).sort().reverse();
@@ -661,10 +708,12 @@ async function listModels(prov){
 function recommend(prov,list){
   const pick=(...tests)=>{ for(const t of tests){ const m=list.find(t); if(m) return m; } return list[0]||""; };
   const stable=m=>!/preview|exp|latest|\d{4}-\d{2}-\d{2}|-\d{8}$/.test(m);
-  if(prov==="gemini"){ const ver=m=>{ const x=m.match(/gemini-(\d+(?:\.\d+)?)/); return x?parseFloat(x[1]):0; };
-    const exact=list.filter(m=>/^gemini-\d+(?:\.\d+)?-flash$/.test(m)).sort((a,b)=>ver(b)-ver(a));
-    if(exact.length) return exact[0];
-    return pick(m=>/flash/.test(m)&&!/lite/.test(m)&&stable(m),m=>/flash/.test(m)&&!/lite/.test(m),m=>/flash/.test(m)); }
+  if(prov==="gemini"){
+    const sorted=sortGeminiModels(list);
+    const free=sorted.filter(isGeminiFree);
+    if(free.length) return free[0];
+    return pick(m=>/flash/.test(m)&&!/lite/.test(m)&&stable(m),m=>/flash/.test(m)&&!/lite/.test(m),m=>/flash/.test(m));
+  }
   if(prov==="anthropic") return pick(m=>/sonnet/.test(m),m=>/opus/.test(m));
   return pick(m=>/^gpt-[\d.]+$/.test(m),m=>/^gpt-[\d.]+-mini$/.test(m),m=>/^gpt-/.test(m)&&stable(m));
 }
@@ -790,27 +839,129 @@ function renderHealth(){
   const p=person();
   $("condChips").innerHTML=CONDITIONS.map(c=>`<button class="chip ${p.conditions.includes(c)?"on":""}" data-cond="${esc(c)}">${esc(c)}</button>`).join("")
     +p.conditions.filter(c=>!CONDITIONS.includes(c)).map(c=>`<button class="chip on" data-cond="${esc(c)}">${esc(c)}</button>`).join("");
+  if(document.activeElement!==$("condOther")) $("condOther").value=p.cond_other;
   const tags=(list,key)=>list.length?list.map((m,i)=>`<span class="tag">${esc(m)}<button data-rm="${key}" data-i="${i}" aria-label="消す">×</button></span>`).join(""):`<span class="muted">（まだ入っていません）</span>`;
-  $("medList").innerHTML=p.meds.length?p.meds.map((m,i)=>`<div class="medrow"><b>${esc(m.name)}</b><label>始めた日 <input type="date" data-medstart="${i}" value="${m.start}"></label><label>やめた日 <input type="date" data-medend="${i}" value="${m.end}"></label>${m.end?`<span class="pill">終了</span>`:`<span class="pill ok">服用中</span>`}<button class="x" data-rm="meds" data-i="${i}" aria-label="消す">×</button></div>`).join(""):`<span class="muted">（まだ入っていません）</span>`;
-  $("habitList").innerHTML=tags(p.habits,"habits");
-  renderSym();
+  $("medList").innerHTML=tags(p.meds,"meds"); $("habitList").innerHTML=tags(p.habits,"habits");
+  renderSupps();
   $("habitSel").innerHTML=HABITS.filter(h=>!p.habits.includes(h)).map(h=>`<option>${esc(h)}</option>`).join("")+`<option value="__other">そのほか（自分で入力）</option>`;
   $("habitOther").style.display=$("habitSel").value==="__other"?"":"none";
 }
+function renderSupps(){
+  const list=person().supps||[];
+  if(!list.length){ $("suppList").innerHTML=`<p class="muted">（まだ入っていません）</p>`; return; }
+  $("suppList").innerHTML=`<div class="supp-list">${list.map((s,i)=>`<div class="supp-item">
+    <div class="supp-head"><b>${esc(s.name)}</b><button class="btn" style="min-height:2rem;padding:.2rem .6rem" data-editsupp="${i}">編集</button><button class="link" data-delsupp="${i}">削除</button></div>
+    <div class="supp-meta">
+      <span class="supp-badge">1回: ${esc(s.dose||"未入力")}</span>
+      <span class="supp-badge">服用時間: ${esc(s.timing||"未入力")}</span>
+    </div>
+    ${s.effect?`<div class="supp-effect"><b>機能：</b>${esc(s.effect)}</div>`:""}
+    ${s.caution?`<div class="supp-warn"><b>⚠ 注意点：</b>${esc(s.caution)}</div>`:""}
+  </div>`).join("")}</div>`;
+}
+function openSuppDialog(idx){
+  const p=person(), edit=idx!=null, s=edit?p.supps[idx]:{name:"",effect:"",caution:"",dose:"",timing:""};
+  const slotChips=["朝","昼","夜","寝る前"], relChips=["食前","食後","空腹時","指定なし"];
+  dialog(`<h2>${edit?"サプリメントを編集":"サプリメントを追加"}</h2>
+  <div class="supp-form">
+    <p><label>名前（成分名・含有量など）</label><input type="text" id="sfName" value="${esc(s.name)}" placeholder="例：ビタミンD3 2000IU"></p>
+    <p><label>1回に取る個数</label><input type="text" id="sfDose" value="${esc(s.dose)}" placeholder="例：1粒、2カプセル、1包"></p>
+    <p><label>服用時間（ボタンで組み立て、または直接入力）</label>
+      <div class="chips" id="sfSlots" style="margin:.25rem 0">${slotChips.map(t=>`<button type="button" class="chip" data-st="${t}">${t}</button>`).join("")}</div>
+      <div class="chips" id="sfRels" style="margin:.25rem 0">${relChips.map(t=>`<button type="button" class="chip" data-sr="${t}">${t}</button>`).join("")}</div>
+      <input type="text" id="sfTiming" value="${esc(s.timing)}" placeholder="例：朝（朝食後）、夜（夕食後）">
+    </p>
+    <p><label>簡単な機能（働き・目的）</label><textarea id="sfEffect" rows="2" placeholder="例：カルシウムの吸収を助け、骨や免疫の健康を維持する">${esc(s.effect)}</textarea></p>
+    <p><label>注意点（特に注意する点があれば）</label><textarea id="sfCaution" rows="2" placeholder="例：脂溶性のため過剰摂取に注意。血液をサラサラにする薬と併用注意など">${esc(s.caution)}</textarea></p>
+  </div>
+  <div class="row" style="margin-top:.7rem"><button class="btn primary" id="sfOk">${edit?"保存する":"追加する"}</button><button class="btn" onclick="dlg.close()">やめる</button></div>`);
+  const rebuildTiming=()=>{
+    const ss=[...document.querySelectorAll("#sfSlots .chip.on")].map(b=>b.dataset.st);
+    const rs=[...document.querySelectorAll("#sfRels .chip.on")].map(b=>b.dataset.sr).filter(x=>x!=="指定なし");
+    if(!ss.length&&!rs.length) return;
+    const fmt=slot=>{
+      if(!rs.length) return slot;
+      if(slot==="寝る前") return slot;
+      return `${slot}（${rs.map(r=>r==="空腹時"?"空腹時":slot+r).join("・")}）`;
+    };
+    $("sfTiming").value=ss.length?ss.map(fmt).join("、"):rs.join("・");
+  };
+  $("sfSlots").onclick=e=>{ const b=e.target.closest(".chip"); if(!b) return; b.classList.toggle("on"); rebuildTiming(); };
+  $("sfRels").onclick=e=>{ const b=e.target.closest(".chip"); if(!b) return;
+    const was=b.classList.contains("on");
+    document.querySelectorAll("#sfRels .chip").forEach(x=>x.classList.remove("on"));
+    if(!was) b.classList.add("on");
+    rebuildTiming(); };
+  $("sfOk").onclick=()=>{
+    const name=$("sfName").value.trim(); if(!name){ alert("サプリメントの名前を入力してください。"); return; }
+    const item={id:edit?s.id:newId(),name,dose:$("sfDose").value.trim(),timing:$("sfTiming").value.trim(),effect:$("sfEffect").value.trim(),caution:$("sfCaution").value.trim()};
+    if(edit) p.supps[idx]=item; else p.supps.push(item);
+    $("dlg").close(); healthChanged(); flash(edit?"サプリメントを更新しました。":"サプリメントを追加しました。");
+  };
+}
+function suppPrompt(){
+  return '添付画像はサプリメント（健康食品・栄養補助食品）の商品画面・購入履歴のスクリーンショット、またはパッケージ・成分表示の写真です。写っているサプリメントをすべて読み取り、次のJSON配列だけを出力してください。説明文やコードブロック記号は不要です。\n\n'
+  +'[{"name":"","effect":"","caution":"","dose":"","timing":""}]\n\n規則:\n'
+  +'- name: 商品名・成分名（メーカー名や含有量・mg/IU等が分かれば含める）。\n'
+  +'- effect: そのサプリの簡単な機能・働きを、一般の方にもわかりやすい日本語で1〜2文で書く。\n'
+  +'- caution: 特に注意する点があれば具体的に書く（過剰摂取の上限、脂溶性ビタミン・ミネラル・ハーブ等の注意点、処方薬との一般的な飲み合わせ注意、胃腸への刺激など）。特筆すべき注意点がなければ一般的な注意または空文字。\n'
+  +'- dose: 1回に取る個数（例: "1粒"、"2カプセル"、"1包"）。画像に記載があればその通り、記載がなければ製品・成分の一般的な1回量を目安として書く。\n'
+  +'- timing: 服用時間（朝・昼・夜・寝る前、および朝食前・朝食後・夕食後・空腹時など。例: "朝（朝食後）"、"朝（朝食後）、夜（夕食後）"）。画像に記載があればそれを優先し、記載がなければ吸収や胃腸への負担を踏まえた一般的な目安を書く。\n'
+  +'- 1枚の画像に複数のサプリが写っていれば、すべて配列に含める。サプリでないもの（日用品・送料など）は含めない。サプリが写っていなければ [] を出力する。';
+}
+$("suppAddBtn").onclick=()=>openSuppDialog(null);
+$("suppPhoto").onclick=()=>$("suppFile").click();
+$("suppFile").onchange=()=>guard(async()=>{
+  const files=[...$("suppFile").files]; $("suppFile").value=""; if(!files.length) return;
+  const st=$("suppState"), note=st.textContent;
+  st.innerHTML=`<span class="spin"></span>AIがサプリメントを読み取っています…（${files.length}枚）`; $("suppPhoto").disabled=true;
+  try{
+    const ai=await currentAI(), found=[];
+    for(let i=0;i<files.length;i++){
+      if(files.length>1) st.innerHTML=`<span class="spin"></span>AIがサプリメントを読み取っています…（${i+1}／${files.length}枚目）`;
+      const img=await prepare(files[i]);
+      const text=await generate(ai,suppPrompt(),[img]);
+      const m=text.match(/\[[\s\S]*\]/);
+      if(m){ try{ const arr=JSON.parse(m[0]); if(Array.isArray(arr)) found.push(...normSupps(arr)); }catch(e){} }
+    }
+    const uniq=[]; for(const s of found) if(!uniq.some(u=>u.name===s.name)) uniq.push(s);
+    if(!uniq.length){ flash("サプリメントを読み取れませんでした。商品名や成分表示がはっきり写ったスクショ・写真でお試しください。","warn"); return; }
+    dialog(`<h2>読み取ったサプリメント（${uniq.length}件）</h2>
+      <p class="muted">内容を確認・修正し、登録するものにチェックを付けて「登録する」を押してください。AIは読み間違えることがあります。</p>
+      ${uniq.map((s,i)=>`<div class="supp-rev supp-form">
+        <label style="font-size:1rem;color:var(--ink);font-weight:700"><input type="checkbox" class="srCk" data-i="${i}" checked> 登録する</label>
+        <p><label>名前</label><input type="text" class="srName" data-i="${i}" value="${esc(s.name)}"></p>
+        <div class="row">
+          <p style="flex:1;min-width:8rem"><label>1回の個数</label><input type="text" class="srDose" data-i="${i}" value="${esc(s.dose)}"></p>
+          <p style="flex:2;min-width:12rem"><label>服用時間</label><input type="text" class="srTiming" data-i="${i}" value="${esc(s.timing)}"></p>
+        </div>
+        <p><label>簡単な機能</label><textarea class="srEffect" data-i="${i}" rows="2">${esc(s.effect)}</textarea></p>
+        <p><label>注意点</label><textarea class="srCaution" data-i="${i}" rows="2">${esc(s.caution)}</textarea></p>
+      </div>`).join("")}
+      <div class="row" style="margin-top:.7rem"><button class="btn primary" id="srOk">登録する</button><button class="btn" onclick="dlg.close()">やめる</button></div>`);
+    $("srOk").onclick=()=>{
+      const p=person(); let added=0;
+      document.querySelectorAll(".srCk").forEach(ck=>{
+        if(!ck.checked) return;
+        const i=ck.dataset.i, name=document.querySelector(`.srName[data-i="${i}"]`).value.trim();
+        if(!name) return;
+        p.supps.push({
+          id:newId(),name,
+          dose:document.querySelector(`.srDose[data-i="${i}"]`).value.trim(),
+          timing:document.querySelector(`.srTiming[data-i="${i}"]`).value.trim(),
+          effect:document.querySelector(`.srEffect[data-i="${i}"]`).value.trim(),
+          caution:document.querySelector(`.srCaution[data-i="${i}"]`).value.trim()
+        });
+        added++;
+      });
+      $("dlg").close(); if(added){ healthChanged(); flash(`${added}件のサプリメントを登録しました。`); }
+    };
+  } finally { st.textContent=note; $("suppPhoto").disabled=false; }
+});
 function healthChanged(){ saveDB(); renderHealth(); renderWeek(); }
 $("condChips").onclick=e=>{ const c=e.target.dataset.cond; if(!c) return; const p=person(); p.conditions=p.conditions.includes(c)?p.conditions.filter(x=>x!==c):[...p.conditions,c]; healthChanged(); };
-let symOpen=false;
-function renderSym(){
-  const p=person();
-  $("symToggle").textContent=symOpen?"これまでの症状を閉じる":`これまでの症状を見る（${p.symptoms.length}件）`;
-  $("symList").style.display=symOpen?"":"none";
-  if(!symOpen) return;
-  $("symList").innerHTML=p.symptoms.length?p.symptoms.map((s,i)=>[s,i]).reverse().map(([s,i])=>`<div class="symrow"><span>${s.date?esc(fmtD(s.date))+"　":""}${esc(s.text)}</span><span class="st"><button class="stb ${s.status==="active"?"on":""}" data-symst="${i}" data-v="active">まだある</button><button class="stb ${s.status==="gone"?"on":""}" data-symst="${i}" data-v="gone">なくなった</button><button class="x" data-symrm="${i}" aria-label="消す">×</button></span></div>`).join(""):`<span class="muted">（まだ記録がありません）</span>`;
-}
-$("symAdd").onclick=()=>{ const v=$("symInput").value.trim(); if(!v) return; person().symptoms.push({id:newId(),text:v,date:todayIso(),status:"active"}); $("symInput").value=""; symOpen=true; healthChanged(); };
-$("symInput").onkeydown=e=>{ if(e.key==="Enter") $("symAdd").click(); };
-$("symToggle").onclick=()=>{ symOpen=!symOpen; renderSym(); };
-function addMeds(names){ const p=person(); for(const n of names){ const name=String(n||"").trim(); if(name&&!p.meds.some(m=>m.name===name)) p.meds.push({name,start:"",end:""}); } healthChanged(); }
+$("condOther").oninput=e=>{ person().cond_other=e.target.value; saveDB(); };
+function addMeds(names){ const p=person(); p.meds=strs([...p.meds,...names]); healthChanged(); }
 $("medAdd").onclick=()=>{ const v=$("medInput").value.trim(); if(v){ addMeds([v]); $("medInput").value=""; } };
 $("medInput").onkeydown=e=>{ if(e.key==="Enter") $("medAdd").click(); };
 $("medPhoto").onclick=()=>$("medFile").click();
@@ -829,21 +980,19 @@ $("medFile").onchange=()=>guard(async()=>{
 $("habitSel").onchange=()=>{ $("habitOther").style.display=$("habitSel").value==="__other"?"":"none"; };
 $("habitAdd").onclick=()=>{ const v=$("habitSel").value==="__other"?$("habitOther").value.trim():$("habitSel").value; if(!v) return; const p=person(); p.habits=strs([...p.habits,v]); $("habitOther").value=""; healthChanged(); };
 document.getElementById("tab-health").addEventListener("click",e=>{
-  const k=e.target.dataset.rm; if(k){ person()[k].splice(+e.target.dataset.i,1); healthChanged(); return; }
-  const si=e.target.dataset.symst; if(si!==undefined){ person().symptoms[+si].status=e.target.dataset.v; healthChanged(); return; }
-  const ri=e.target.dataset.symrm; if(ri!==undefined){ person().symptoms.splice(+ri,1); healthChanged(); }
+  const d=e.target.dataset;
+  if(d.rm){ person()[d.rm].splice(+d.i,1); healthChanged(); }
+  if(d.editsupp!==undefined) openSuppDialog(+d.editsupp);
+  if(d.delsupp!==undefined&&confirm(`「${person().supps[+d.delsupp].name}」を消しますか？`)){ person().supps.splice(+d.delsupp,1); healthChanged(); }
 });
-document.getElementById("tab-health").addEventListener("change",e=>{
-  const p=person(), s=e.target.dataset.medstart, en=e.target.dataset.medend;
-  if(s!==undefined&&p.meds[+s]){ p.meds[+s].start=e.target.value; saveDB(); renderHealth(); }
-  if(en!==undefined&&p.meds[+en]){ p.meds[+en].end=e.target.value; saveDB(); renderHealth(); }
-});
-$("healthSave").onclick=()=>{ const p=person(); p.health_done=true; saveDB(); renderGuide(); flash("健康状態を保存しました。"); };
+$("healthSave").onclick=()=>{ const p=person(); p.cond_other=$("condOther").value.trim(); p.health_done=true; saveDB(); renderGuide(); flash("健康状態を保存しました。"); };
+function suppText(p){
+  if(!(p.supps||[]).length) return "（申告なし）";
+  return p.supps.map(s=>`${s.name}（1回:${s.dose||"未記入"} / 時間:${s.timing||"未記入"}${s.effect?` / 機能:${s.effect}`:""}${s.caution?` / 注意:${s.caution}`:""}）`).join("； ");
+}
 function healthText(p){
-  const sym=(p.symptoms||[]).map(s=>s.status==="gone"?`${s.text}（なくなった）`:s.text);
-  const cond=[...p.conditions,...sym];
-  const meds=(p.meds||[]).map(m=>m.start||m.end?`${m.name}（${m.start?fmtD(m.start):"開始日不明"}〜${m.end?fmtD(m.end):"服用中"}）`:m.name);
-  return `【現在かかっている病気】${cond.length?cond.join("、"):"（申告なし）"}\n【飲んでいる薬】${meds.length?meds.join("、"):"（申告なし）"}\n【健康のために行っていること】${p.habits.length?p.habits.join("、"):"（申告なし）"}`;
+  const cond=[...p.conditions,...(p.cond_other?[p.cond_other]:[])];
+  return `【現在かかっている病気】${cond.length?cond.join("、"):"（申告なし）"}\n【飲んでいる薬】${p.meds.length?p.meds.join("、"):"（申告なし）"}\n【飲んでいるサプリメント】${suppText(p)}\n【健康のために行っていること】${p.habits.length?p.habits.join("、"):"（申告なし）"}`;
 }
 
 /* ---------- 毎日の健康記録 ---------- */
@@ -1097,14 +1246,19 @@ function consultPrompt(kind,p,doc,concern,prev,nDays){
   if(kind==="y"){
     system+="毎年の特定健康診査の結果をもとに、本人に向けて今後の健康管理の助言を日本語で行います。"+COMMON_RULE;
     prompt+=`【特定健診の結果（古い順）】\n${tableText(p)}\n\n【本人が特に今気になっている点】\n${concern.trim()||"（特になし）"}\n\n`;
-  }else{
+  }else if(kind==="d"){
     system+="本人が家庭で毎日つけている記録（血圧・脈拍・血糖値、食事、運動や外出など）をもとに、本人に向けて日々の健康管理の助言を日本語で行います。記録のない日や項目は、責めずに、分かる範囲で助言してください。"+COMMON_RULE;
     prompt+=`【毎日の記録（直近${nDays}日、古い順）】\n${dailyText(p,nDays)}\n\n【特定健診の結果（直近3回、参考）】\n${tableText(p,3)}\n\n【本人が気になっていること・相談したいこと】\n${concern.trim()||"（特になし）"}\n\n`;
+  }else{
+    system+="本人が服用しているサプリメント（種類・1回の個数・服用時間・機能・注意点）と、現在の持病・処方薬・特定健診の結果をもとに、サプリメントの安全な服用や飲み合わせ・タイミングについて日本語で助言します。"+COMMON_RULE;
+    prompt+=`【特定健診の結果（直近3回、参考）】\n${tableText(p,3)}\n\n【サプリメントの服用について本人が相談したいこと】\n${concern.trim()||"（現在のサプリメントの構成・飲み合わせ・服用タイミング・個数について全体的に助言してほしい）"}\n\n`;
   }
   if(prev) prompt+=`【前回（${prev.created_at.slice(0,10)}）のあなたの助言の要旨】\n${prev.answer.slice(0,3000)}\n前回からの変化と、助言の継続・見直し点にも触れてください。\n\n`;
   prompt+=kind==="y"
     ?"次の見出しで、Markdownで回答してください。\n## 総合所見\n（この立場から見た全体像を3〜5行）\n## 気になる点への回答\n（本人が挙げた点に最初に、具体的に答える）\n## 検査項目ごとの所見\n（基準値を外れた項目と、推移に注意が必要な項目。数値と年次変化を引用する）\n## 改善すべき点と具体的な方法\n（優先順位をつけ、食事・運動・生活習慣などを実行できる形で）\n## 医療機関に相談すべき点\n（受診の目安、追加で受けるとよい検査）\n## 次回健診までの目標\n（数値目標を3つ程度）"
-    :"次の見出しで、Markdownで回答してください。\n## 総合所見\n（この期間の全体像を3〜5行）\n## 気になる点への回答\n（本人が挙げた点に最初に、具体的に答える）\n## 血圧・脈拍・血糖値の見かた\n（記録された数値と日時を引用し、高い日・低い日の傾向と、食事や活動との関係）\n## 食事と活動について\n（よい点を先に、次に見直すとよい点）\n## 続けるとよいこと・見直すとよいこと\n（優先順位をつけ、明日から実行できる形で3つ程度）\n## 医療機関に相談すべき点\n（受診の目安。急いだほうがよい数値や症状があれば最初に書く）";
+    :kind==="d"
+    ?"次の見出しで、Markdownで回答してください。\n## 総合所見\n（この期間の全体像を3〜5行）\n## 気になる点への回答\n（本人が挙げた点に最初に、具体的に答える）\n## 血圧・脈拍・血糖値の見かた\n（記録された数値と日時を引用し、高い日・低い日の傾向と、食事や活動との関係）\n## 食事と活動について\n（よい点を先に、次に見直すとよい点）\n## 続けるとよいこと・見直すとよいこと\n（優先順位をつけ、明日から実行できる形で3つ程度）\n## 医療機関に相談すべき点\n（受診の目安。急いだほうがよい数値や症状があれば最初に書く）"
+    :"次の見出しで、Markdownで回答してください。\n## 総合評価\n（現在のサプリメント構成の全体像を3〜5行）\n## 相談内容への回答\n（本人が挙げた疑問や気になる点に最初に、具体的に答える）\n## 薬・持病との飲み合わせと注意点\n（処方薬や持病との相互作用、成分の重複・過剰摂取のリスク、健診結果との兼ね合い）\n## 服用タイミング・個数の見直し\n（朝・昼・夜、食前・食後・空腹時など、吸収率や胃腸への負担を踏まえた具体的な提案）\n## 今後の見直しポイントと医師への確認事項\n（続けるとよいもの、減量・見直しを検討するとよいもの、主治医・薬剤師に確認すべき点）";
   return {system,prompt};
 }
 
@@ -1128,38 +1282,61 @@ function md(src){
 
 const answerHtml=c=>`<div class="meta">${esc(c.created_at)}　${esc(c.provider)} / ${esc(c.model)}　${esc(c.basis||(c.latest_checkup?`健診 ${c.latest_checkup} まで`:""))}<br>気になる点: ${esc(c.concern||"（なし）")}</div><div class="answer">${md(c.answer)}</div><p class="muted">${DISCLAIMER}</p>`;
 
-/* ---------- AIに相談・見比べる（特定健診 y / 毎日の記録 d 共通） ---------- */
-const KIND={y:{list:"consultations",concern:"concern"},d:{list:"daily_consults",concern:"daily_concern"}};
+/* ---------- AIに相談・見比べる（特定健診 y / 毎日の記録 d / サプリ相談 s 共通） ---------- */
+const KIND={y:{list:"consultations",concern:"concern"},d:{list:"daily_consults",concern:"daily_concern"},s:{list:"supp_consults",concern:"supp_concern"}};
 const listOf=k=>person()[KIND[k].list];
 const latestOf=(k,doc)=>[...listOf(k)].reverse().find(c=>c.doctor===doc);
+function renderDocPickers(){
+  const ids=selectedDocIds();
+  const html=ids.map((id,i)=>`<label>先生 ${i+1}<select data-docslot="${i}">${CATALOG.doctors.map(d=>`<option value="${esc(d.id)}" ${d.id===id?"selected":""}>${d.icon} ${esc(d.name)}</option>`).join("")}</select></label>`).join("");
+  for(const k of ["y","d","s"]){ const el=$(k+"DocPick"); if(el) el.innerHTML=html; }
+}
+document.addEventListener("change",e=>{
+  if(e.target.dataset.docslot!==undefined){
+    const idx=+e.target.dataset.docslot, cur=selectedDocIds();
+    cur[idx]=e.target.value; CFG.doctors=cur; saveCfg();
+    renderDocPickers(); renderAsk("y"); renderAsk("d"); renderAsk("s"); renderCompare("y"); renderCompare("d");
+  }
+});
+document.addEventListener("click",e=>{
+  if(e.target.dataset.docreset){
+    CFG.doctors=[...DEFAULT_DOCS]; saveCfg();
+    renderDocPickers(); renderAsk("y"); renderAsk("d"); renderAsk("s"); renderCompare("y"); renderCompare("d");
+    flash("先生の選択を初期設定（オーソモレキュラー医ほか）に戻しました。");
+  }
+});
 function renderAsk(k){
   setAiNotes();
-  $(k+"AskGrid").innerHTML=CATALOG.doctors.map((d,i)=>{ const st=askState[pid+k+d.id]||{}, c=latestOf(k,d.id);
+  const docs=selectedDoctors(), all=[...listOf(k)].reverse();
+  $(k+"AskGrid").innerHTML=docs.map((d,i)=>{ const st=askState[pid+k+d.id]||{}, mine=all.filter(c=>c.doctor===d.id), c=k==="s"?(mine.find(x=>x.id===compareSel[k+d.id])||mine[0]):mine[0];
     return `<div class="doc d${i}"><h3>${d.icon} ${esc(d.name)}</h3><div class="focus">${esc(d.focus)}</div>
-    <div class="row noprint" style="margin:.5rem 0"><button class="btn primary" data-ask="${d.id}" ${st.busy?"disabled":""}>この先生に聞く</button>${st.busy?`<span><span class="spin"></span>聞いています…（1〜2分かかります）</span>`:""}</div>
+    <div class="row noprint" style="margin:.5rem 0"><button class="btn primary" data-ask="${d.id}" ${st.busy?"disabled":""}>この先生に聞く</button>${st.busy?`<span><span class="spin"></span>聞いています…（1〜2分かかります）</span>`:""}
+    ${k==="s"&&mine.length?`<select data-sdoc="${d.id}" style="max-width:100%">${mine.map(x=>`<option value="${esc(x.id)}" ${x.id===c.id?"selected":""}>${esc(x.created_at.slice(0,16))}</option>`).join("")}</select><button class="link" data-delsans="${esc(c.id)}">この回答を消す</button>`:""}</div>
     ${st.error?`<div class="msg err">${esc(st.error)}</div>`:""}${c?answerHtml(c):`<p class="muted">まだ回答がありません。</p>`}</div>`; }).join("");
 }
 async function ask(k,ids){
-  const who=pid, p=person();
+  const who=pid, p=person(), uniq=[...new Set(ids)];
   if(dirty) commitDraft(), saveDB(), setDirty(false);
   if(dayTimer) dayCommit();
   const nDays=+$("dDays").value;
   if(k==="y"&&!p.checkups.length){ flash("健診データがまだありません。先に「健診票を読み取る」か手入力で登録してください。","warn"); return; }
   if(k==="d"&&!dailyText(p,nDays)){ flash("この期間の毎日の記録がまだありません。先に「今週の記録」で入力してください。","warn"); return; }
+  if(k==="s"&&!(p.supps||[]).length&&!$("sConcern").value.trim()){ flash("サプリメントを登録するか、相談したいことを入力してください。","warn"); return; }
   let ai; if(!(await guard(async()=>{ ai=await currentAI(); }))) return;
   const round=newId(), concern=$(k+"Concern").value, usePrev=$(k+"UsePrev").checked;
-  p[KIND[k].concern]=concern; for(const d of ids) askState[who+k+d]={busy:true}; $(k+"AskAll").disabled=true; renderAsk(k);
-  await Promise.all(ids.map(async id=>{
-    const doc=CATALOG.doctors.find(d=>d.id===id), prev=usePrev?[...p[KIND[k].list]].reverse().find(c=>c.doctor===id):null;
+  p[KIND[k].concern]=concern; for(const d of uniq) askState[who+k+d]={busy:true}; $(k+"AskAll").disabled=true; renderAsk(k);
+  await Promise.all(uniq.map(async id=>{
+    const doc=docById(id), prev=usePrev?[...p[KIND[k].list]].reverse().find(c=>c.doctor===id):null;
     try{ const q=consultPrompt(k,p,doc,concern,prev,nDays), answer=await generate(ai,q.prompt,[],q.system);
+      const basis=k==="y"?`健診 ${p.checkups[p.checkups.length-1].date} まで`:k==="d"?`毎日の記録 直近${nDays}日`:`サプリ ${(p.supps||[]).length}件`;
       p[KIND[k].list].push({id:newId(),created_at:now(),round_id:round,doctor:id,doctor_name:doc.name,provider:provName(ai.provider),model:ai.model,concern,
-        latest_checkup:k==="y"?p.checkups[p.checkups.length-1].date:"",basis:k==="y"?`健診 ${p.checkups[p.checkups.length-1].date} まで`:`毎日の記録 直近${nDays}日`,answer});
+        latest_checkup:k==="y"?p.checkups[p.checkups.length-1].date:"",basis,answer});
       askState[who+k+id]={}; saveDB();
     }catch(err){ askState[who+k+id]={error:err.message}; }
-    if(pid===who){ renderAsk(k); renderCompare(k); }
+    if(pid===who){ renderAsk(k); if(k!=="s") renderCompare(k); }
   }));
   $(k+"AskAll").disabled=false; renderGuide();
-  if(ids.some(d=>!askState[who+k+d].error)){ for(const d of CATALOG.doctors) delete compareSel[k+d.id]; renderCompare(k); flash("回答を保存しました。「回答を見比べる」で並べて読めます。"); }
+  if(uniq.some(d=>!askState[who+k+d].error)){ for(const d of CATALOG.doctors) delete compareSel[k+d.id]; if(k!=="s") renderCompare(k); else renderAsk(k); flash(k==="s"?"サプリ相談の回答を保存しました。":"回答を保存しました。「回答を見比べる」で並べて読めます。"); }
 }
 function renderCompare(k){
   const p=person(), all=[...listOf(k)].reverse(), rounds=[];
@@ -1169,17 +1346,24 @@ function renderCompare(k){
   if(rounds.some(r=>r.key===keep)) sel.value=keep;
   $(k+"PrintHead").textContent=`AI健康相談の回答（${k==="y"?"特定健診":"毎日の健康記録"}）　${p.name}`;
   $(k+"CompareGrid").className="docgrid"+($(k+"LayoutSel").value==="2"?" two":"");
-  $(k+"CompareGrid").innerHTML=CATALOG.doctors.map((d,i)=>{ const mine=all.filter(c=>c.doctor===d.id), cur=mine.find(c=>c.id===compareSel[k+d.id])||mine[0];
+  $(k+"CompareGrid").innerHTML=selectedDoctors().map((d,i)=>{ const mine=all.filter(c=>c.doctor===d.id), cur=mine.find(c=>c.id===compareSel[k+d.id])||mine[0];
     return `<div class="doc d${i} ${cur?"":"hideprint"}"><h3>${d.icon} ${esc(d.name)}</h3>
     <div class="row noprint" style="margin:.4rem 0">${mine.length?`<select data-doc="${d.id}" style="max-width:100%">${mine.map(c=>`<option value="${esc(c.id)}" ${c.id===cur.id?"selected":""}>${esc(c.created_at.slice(0,16))}</option>`).join("")}</select><button class="link" data-delans="${esc(cur.id)}">この回答を消す</button>`:""}</div>
     ${cur?answerHtml(cur):`<p class="muted">この先生の回答はまだありません。「AIに相談」から聞いてください。</p>`}</div>`; }).join("");
 }
+for(const k of ["y","d","s"]){
+  $(k+"AskGrid").onclick=e=>{
+    if(e.target.dataset.ask) ask(k,[e.target.dataset.ask]);
+    const sid=e.target.dataset.delsans;
+    if(sid&&confirm("この回答を消しますか？")){ const p=person(); p.supp_consults=p.supp_consults.filter(c=>c.id!==sid); saveDB(); renderAsk("s"); }
+  };
+  $(k+"AskAll").onclick=()=>ask(k,selectedDocIds());
+}
+$("sAskGrid").onchange=e=>{ if(e.target.dataset.sdoc){ compareSel["s"+e.target.dataset.sdoc]=e.target.value; renderAsk("s"); } };
 for(const k of ["y","d"]){
-  $(k+"AskGrid").onclick=e=>{ if(e.target.dataset.ask) ask(k,[e.target.dataset.ask]); };
-  $(k+"AskAll").onclick=()=>ask(k,CATALOG.doctors.map(d=>d.id));
   $(k+"CompareGrid").onchange=e=>{ if(e.target.dataset.doc){ compareSel[k+e.target.dataset.doc]=e.target.value; $(k+"RoundSel").value=""; renderCompare(k); } };
   $(k+"CompareGrid").onclick=e=>{ const id=e.target.dataset.delans; if(id&&confirm("この回答を消しますか？")){ const p=person(); p[KIND[k].list]=p[KIND[k].list].filter(c=>c.id!==id); saveDB(); renderCompare(k); renderAsk(k); } };
-  $(k+"RoundSel").onchange=e=>{ const key=e.target.value; for(const d of CATALOG.doctors){ const c=listOf(k).find(x=>(x.round_id||x.id)===key&&x.doctor===d.id); if(key&&c) compareSel[k+d.id]=c.id; else delete compareSel[k+d.id]; } renderCompare(k); };
+  $(k+"RoundSel").onchange=e=>{ const key=e.target.value; for(const d of selectedDoctors()){ const c=listOf(k).find(x=>(x.round_id||x.id)===key&&x.doctor===d.id); if(key&&c) compareSel[k+d.id]=c.id; else delete compareSel[k+d.id]; } renderCompare(k); };
   $(k+"LayoutSel").onchange=()=>renderCompare(k);
 }
 
@@ -1189,14 +1373,18 @@ function renderSettings(){
   if(!$("keyRows").contains(document.activeElement))
     $("keyRows").innerHTML=PROVIDERS.map(p=>`<div class="keyrow"><span>${esc(p.name)} <span class="pill ${CFG.keys[p.id]?"ok":""}">${CFG.keys[p.id]?"入力済み":"未入力"}</span></span><input type="password" autocomplete="off" data-key="${p.id}" value="${esc(CFG.keys[p.id]||"")}" placeholder="キーを貼り付け"><button class="btn" data-savekey="${p.id}">保存して確かめる</button><button class="link" data-show="${p.id}">表示</button></div><div class="muted" id="kmsg-${p.id}"></div>`).join("");
   const prov=CFG.provider||"", list=prov?modelCache[prov]:null, model=prov?CFG.models[prov]||"":"";
+  const rec=prov&&list&&list.length?recommend(prov,list):"";
+  const optLabel=m=>prov==="gemini"?(m===rec?`${m}（無料枠・最新おすすめ）`:isGeminiFree(m)?`${m}（無料枠あり）`:m):m;
+  const opts=prov?[...new Set([...(list||[]),model].filter(Boolean))]:[];
   $("picker").innerHTML=`<label>AI <select id="provSel"><option value="">自動（キーのあるAI）</option>${PROVIDERS.map(p=>`<option value="${p.id}" ${p.id===prov?"selected":""}>${esc(p.name)}${CFG.keys[p.id]?"":"（キー未入力）"}</option>`).join("")}</select></label>`
-    +(prov?`<label>種類 <select id="modelSel">${[...new Set([model,...(list||[])].filter(Boolean))].map(m=>`<option ${m===model?"selected":""}>${esc(m)}</option>`).join("")||"<option value=''>（一覧を更新してください）</option>"}</select></label><button class="btn" id="modelReload">一覧を更新</button>`:"");
+    +(prov?`<label>種類 <select id="modelSel">${opts.map(m=>`<option value="${esc(m)}" ${m===model?"selected":""}>${esc(optLabel(m))}</option>`).join("")||"<option value=''>（一覧を更新してください）</option>"}</select></label><button class="btn" id="modelReload">一覧を更新</button>${prov==="gemini"?`<button class="btn" id="modelRec">無料枠の最新にする</button>`:""}`:"");
   $("provSel").onchange=e=>{ CFG.provider=e.target.value; saveCfg(); renderSettings(); setAiNotes(); if(CFG.provider&&CFG.keys[CFG.provider]) loadModels(); };
   if($("modelSel")) $("modelSel").onchange=e=>{ CFG.models[prov]=e.target.value; saveCfg(); setAiNotes(); };
   if($("modelReload")) $("modelReload").onclick=()=>loadModels(true);
+  if($("modelRec")) $("modelRec").onclick=()=>loadModels(true,true);
   $("lastBackup").textContent=CFG.lastBackup?`最後に控えを保存した日: ${CFG.lastBackup}`:"まだ控えを保存していません。";
 }
-async function loadModels(force){ const prov=CFG.provider; if(!prov) return; await guard(async()=>{ if(force||!modelCache[prov]) modelCache[prov]=await listModels(prov); if(!modelCache[prov].includes(CFG.models[prov])){ CFG.models[prov]=recommend(prov,modelCache[prov]); saveCfg(); } renderSettings(); setAiNotes(); }); }
+async function loadModels(force,reset){ const prov=CFG.provider; if(!prov) return; await guard(async()=>{ if(force||!modelCache[prov]) modelCache[prov]=await listModels(prov); if(reset||!modelCache[prov].includes(CFG.models[prov])){ CFG.models[prov]=recommend(prov,modelCache[prov]); saveCfg(); } renderSettings(); setAiNotes(); if(reset) flash(`使うAIの種類を「${CFG.models[prov]}」に設定しました。`); }); }
 $("fontRow").onclick=e=>{ if(e.target.dataset.font){ CFG.font=e.target.dataset.font; saveCfg(); refresh(true); } };
 $("keyRows").onclick=async e=>{
   const d=e.target.dataset;
@@ -1213,7 +1401,7 @@ $("keyRows").onclick=async e=>{
 /* ---------- 控え（特定健診データ／日常健康データを別ファイルで） ---------- */
 function download(name,text,type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000); }
 const stamp=()=>todayIso().replace(/-/g,"");
-const PROFILE=["id","name","birth_ym","sex","conditions","cond_other","symptoms","meds","habits","health_done"];
+const PROFILE=["id","name","birth_ym","sex","conditions","cond_other","meds","supps","habits","health_done","supp_concern","supp_consults"];
 function exportData(kind){
   const keys=kind==="yearly"?["concern","checkups","consultations"]:["daily","daily_concern","daily_consults"];
   return {schema:"helthchk_yearly_v3",kind,updated_at:DB.updated_at||now(),custom_items:kind==="yearly"?DB.custom_items:[],item_edits:kind==="yearly"?DB.item_edits:{},
@@ -1233,7 +1421,7 @@ $("importFile").onchange=()=>guard(async()=>{
 });
 const cell=v=>{ const t=String(v??""); const n=Number(t); if(t!==""&&!Number.isNaN(n)) return n; return /^[=+\-@]/.test(t)?"'"+t:t; };
 function tables(){
-  const wide=[], long=[["氏名","健診日","年度","分類","検査項目","値","単位","基準値","判定","実施機関"]], hd=["日時","氏名","医師の立場","AI","モデル","気になる点","もとにした記録","回答"], ans=[hd], dans=[hd];
+  const wide=[], long=[["氏名","健診日","年度","分類","検査項目","値","単位","基準値","判定","実施機関"]], hd=["日時","氏名","医師の立場","AI","モデル","気になる点","もとにした記録","回答"], ans=[hd], dans=[hd], sans=[hd];
   const dh=["氏名","日付","曜日"]; for(const [,l] of SLOTS) dh.push(`${l} 時刻`,`${l} 血圧上`,`${l} 血圧下`,`${l} 脈拍`,`${l} 血糖値`,`${l} 血糖の時`);
   dh.push("血糖 最高","血糖 最低","脈拍 最高","脈拍 最低","血圧上 最高","血圧上 最低","血圧下 最高","血圧下 最低","体重kg","歩数"); for(const [,l] of MEALS) dh.push(`${l} 時刻`,l); dh.push("行った健康習慣","運動","外出","家で","体調");
   const daily=[dh];
@@ -1245,7 +1433,7 @@ function tables(){
     for(const f of [...CATALOG.findings,"メモ"]){ const r=cs.map(c=>cell(f==="メモ"?c.notes:c.findings[f]||"")); if(r.some(Boolean)) wide.push(["所見",f,"","",...r]); }
     wide.push([]);
     const arow=c=>[c.created_at,p.name,c.doctor_name,c.provider,c.model,cell(c.concern||""),c.basis||c.latest_checkup||"",cell(c.answer.slice(0,49000))];
-    for(const c of p.consultations) ans.push(arow(c)); for(const c of p.daily_consults) dans.push(arow(c));
+    for(const c of p.consultations) ans.push(arow(c)); for(const c of p.daily_consults) dans.push(arow(c)); for(const c of p.supp_consults||[]) sans.push(arow(c));
     for(const d of Object.keys(p.daily).sort()){ const r=p.daily[d]; if(recEmpty(r)) continue; const row=[p.name,d,wd(d)];
       for(const [k] of SLOTS){ const s=(r.m||{})[k]||{}; row.push(s.t||"",cell(s.sys),cell(s.dia),cell(s.pulse),cell(s.glu),s.gt||""); }
       row.push(cell(r.gmax),cell(r.gmin),cell(r.pmax),cell(r.pmin),cell(r.bsmax),cell(r.bsmin),cell(r.bdmax),cell(r.bdmin),cell(r.weight),cell(r.steps));
@@ -1253,7 +1441,7 @@ function tables(){
       row.push((r.habits||[]).join("、"),cell(r.sport),cell(r.out),cell(r.home),cell(r.memo)); daily.push(row); }
   }
   const w=Math.max(1,...wide.map(r=>r.length));
-  return {"特定健診_年次表":wide.map(r=>[...r,...Array(w-r.length).fill("")]),"特定健診_データ":long,"特定健診_AI回答":ans,"毎日の記録_データ":daily,"毎日の記録_AI回答":dans};
+  return {"特定健診_年次表":wide.map(r=>[...r,...Array(w-r.length).fill("")]),"特定健診_データ":long,"特定健診_AI回答":ans,"毎日の記録_データ":daily,"毎日の記録_AI回答":dans,"サプリ相談_AI回答":sans};
 }
 const toCsv=rows=>"﻿"+rows.map(r=>r.map(v=>`"${String(v).replace(/^'/,"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
 $("csvY").onclick=()=>{ flushEdits(); download(`特定健診データ_${stamp()}.csv`,toCsv(tables()["特定健診_データ"]),"text/csv"); };
@@ -1271,10 +1459,11 @@ function merge(a,b){ // a（手元）を優先しつつ、b にしかないも�
     if(!ap){ const blank=out.people.findIndex(isEmptyPerson); if(blank>=0) out.people.splice(blank,1); if(out.people.length<MAX_PEOPLE) out.people.push(bp); continue; }
     for(const c of bp.checkups) if(!ap.checkups.some(x=>x.date===c.date)) ap.checkups.push(c);
     ap.checkups.sort((x,y)=>x.date<y.date?-1:1);
-    for(const k of ["consultations","daily_consults"]){ for(const c of bp[k]) if(!ap[k].some(x=>x.id===c.id)) ap[k].push(c); ap[k].sort(byTime); }
+    for(const k of ["consultations","daily_consults","supp_consults"]){ for(const c of bp[k]||[]) if(!ap[k].some(x=>x.id===c.id)) ap[k].push(c); ap[k].sort(byTime); }
     for(const [d,r] of Object.entries(bp.daily)) if(!ap.daily[d]) ap.daily[d]=r;
-    for(const k of ["birth_ym","concern","daily_concern","cond_other"]) if(!ap[k]) ap[k]=bp[k];
-    for(const k of ["conditions","meds","habits","symptoms"]) if(!ap[k].length) ap[k]=bp[k];
+    for(const k of ["birth_ym","concern","daily_concern","supp_concern","cond_other"]) if(!ap[k]) ap[k]=bp[k];
+    for(const k of ["conditions","meds","habits"]) if(!ap[k].length) ap[k]=bp[k];
+    for(const s of bp.supps||[]) if(!ap.supps.some(x=>x.name===s.name)) ap.supps.push(s);
     ap.health_done=ap.health_done||bp.health_done;
   }
   return normalize(out);
