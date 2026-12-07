@@ -36,6 +36,7 @@ input,select,textarea,button{font-family:inherit;font-size:1rem}
 input[type=text],input[type=password],input[type=date],select,textarea{border:1.5px solid #9fb0b9;border-radius:7px;padding:.45rem .6rem;background:#fff;color:var(--ink);max-width:100%}
 textarea{width:100%;resize:vertical}
 .btn{background:#fff;border:1.5px solid #8fa3ad;border-radius:8px;padding:.5rem .9rem;cursor:pointer;color:var(--ink);min-height:2.6rem}
+.btn.sm{padding:.25rem .6rem;font-size:.86rem;min-height:2.1rem;border-radius:7px}
 .btn:hover{background:#eef3f5}
 .primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 .primary:hover{background:#0b5858}
@@ -93,6 +94,7 @@ dialog::backdrop{background:rgba(20,35,40,.45)}
 .keyrow{display:grid;grid-template-columns:9.5rem 1fr auto auto;gap:.5rem;align-items:center;margin:.4rem 0}
 details{margin-top:.5rem}summary{cursor:pointer;color:var(--accent);font-weight:700;padding:.3rem 0}
 .printhead{display:none}
+#singlePrintArea{display:none}
 @media(max-width:900px){
  .docgrid,.docgrid.two{grid-template-columns:1fr}
  .wide{display:none}
@@ -179,7 +181,31 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
  #weekTable .name,#habitCard .name{min-width:5.2rem;max-width:6rem}
  table.plain th{display:block}table.plain td{display:block}
 }
-@media print{ #modebar{display:none!important} #graphs .card{break-inside:avoid} .hbar i,.legend2 i{-webkit-print-color-adjust:exact;print-color-adjust:exact} table.data td.ck button{border:0;color:#000;background:none!important} td.hi{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+@media print{ #modebar{display:none!important} #graphs .card{break-inside:avoid} .hbar i,.legend2 i{-webkit-print-color-adjust:exact;print-color-adjust:exact} table.data td.ck button{border:0;color:#000;background:none!important} td.hi{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #singlePrintArea{display:none}
+ body.print-single>*:not(#singlePrintArea){display:none!important}
+ body.print-single #singlePrintArea{display:block!important;font-size:12.5px;line-height:1.65;color:#1d2a33}
+ #singlePrintArea .sp-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;border-bottom:2px solid #0f6e6e;padding-bottom:6px;margin-bottom:12px}
+ #singlePrintArea .sp-title{font-size:16px;font-weight:700;color:#0f6e6e}
+ #singlePrintArea .sp-sub{font-size:11px;color:#56646e}
+ #singlePrintArea .doc{border:0;border-top:4px solid #0f6e6e;padding:10px 0 0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #singlePrintArea .doc.d1{border-top-color:#7a4fb5}#singlePrintArea .doc.d2{border-top-color:#1f6fb5}#singlePrintArea .doc.d3{border-top-color:#c27a00}
+ #singlePrintArea .doc h3{font-size:15px;margin:0 0 3px}
+ #singlePrintArea .doc .focus{font-size:11px;color:#56646e;margin-bottom:8px}
+ #singlePrintArea .meta{font-size:11px;padding:6px 8px;margin:6px 0 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #singlePrintArea .answer h2,#singlePrintArea .answer h3,#singlePrintArea .answer h4{font-size:13.5px;margin:12px 0 4px;break-after:avoid;page-break-after:avoid}
+ #singlePrintArea .answer p,#singlePrintArea .answer li{font-size:12.5px}
+ #singlePrintArea .answer table{font-size:11.5px}
+ #singlePrintArea .muted{font-size:10.5px;margin-top:10px}
+ #singlePrintArea .answer tr,#singlePrintArea .answer li{break-inside:avoid;page-break-inside:avoid}
+ #singlePrintArea .sp-doc-sep{margin-top:16px}
+ #singlePrintArea table.sp-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+ #singlePrintArea table.sp-table th,#singlePrintArea table.sp-table td{border:1px solid #b9c4cb;padding:5px 7px;text-align:left;vertical-align:top}
+ #singlePrintArea table.sp-table th{background:#e2f1f0;color:#0b4f4f;font-weight:700;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #singlePrintArea table.sp-table tr{break-inside:avoid;page-break-inside:avoid}
+ #singlePrintArea .sp-warn{background:#fff4d6;color:#7a4f00;border-radius:4px;padding:2px 5px;margin-top:3px;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #singlePrintArea .sp-meds{margin-top:10px;padding:6px 9px;background:#f5f8f9;border:1px solid #d0d9de;border-radius:6px;font-size:11.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -268,9 +294,11 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
   <div class="card">
     <h2>飲んでいるサプリメント</h2>
     <div id="suppList"></div>
-    <div class="row" style="margin-top:.5rem">
+    <div class="row noprint" style="margin-top:.5rem">
       <button class="btn primary" id="suppPhoto">📷 スクショ・写真から読み取る</button>
       <button class="btn" id="suppAddBtn">＋ 手入力で追加</button>
+      <button class="btn" id="suppPrint" title="服用しているサプリメント一覧を印刷">🖨 サプリ一覧を印刷</button>
+      <button class="btn" id="suppPdf" title="服用しているサプリメント一覧をPDF出力">📄 PDF出力</button>
       <input type="file" id="suppFile" accept="image/*" multiple style="display:none">
     </div>
     <p class="muted" id="suppState">通販サイトの商品画面や購入履歴のスクリーンショット、サプリのパッケージ写真から、名前・機能・注意点・1回の個数・服用時間をAIが読み取ります（複数枚まとめて選べます）。</p>
@@ -296,6 +324,8 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
     <div class="row" style="margin-top:.6rem">
       <button class="btn primary big" id="sAskAll">選んだ4人の先生全員に聞く</button>
       <label><input type="checkbox" id="sUsePrev" checked> 前回の回答も踏まえて聞く</label>
+      <button class="btn" id="sPrintAll" title="表示中のサプリ相談の回答を全員分まとめて印刷">🖨 回答全員分を印刷</button>
+      <button class="btn" id="sPdfAll" title="表示中のサプリ相談の回答を全員分まとめてPDF出力">📄 全員分をPDF出力</button>
     </div>
     <p class="muted"><span class="ainote"></span>　サプリ一覧・飲んでいる薬・病気・直近の特定健診結果・上の内容をAIに送ります。お名前は送りません。</p>
   </div>
@@ -321,7 +351,7 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
   <div class="card noprint"><div class="row">
     <label>相談した日で揃える <select id="yRoundSel"></select></label>
     <label class="wide">並べ方 <select id="yLayoutSel"><option value="4">横に4列</option><option value="2">2列×2段</option></select></label>
-    <button class="btn" onclick="window.print()">印刷</button>
+    <button class="btn" onclick="window.print()">全員分を印刷 / PDF</button>
   </div></div>
   <div class="printhead" id="yPrintHead"></div>
   <div class="docgrid" id="yCompareGrid"></div>
@@ -374,7 +404,7 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
   <div class="card noprint"><div class="row">
     <label>相談した日で揃える <select id="dRoundSel"></select></label>
     <label class="wide">並べ方 <select id="dLayoutSel"><option value="4">横に4列</option><option value="2">2列×2段</option></select></label>
-    <button class="btn" onclick="window.print()">印刷</button>
+    <button class="btn" onclick="window.print()">全員分を印刷 / PDF</button>
   </div></div>
   <div class="printhead" id="dPrintHead"></div>
   <div class="docgrid" id="dCompareGrid"></div>
@@ -424,6 +454,7 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
   <p class="muted">健康ノート v3.3（HelthChk_Yearly_v3）　AIの回答は医師の診断ではありません。</p>
 </section>
 </main>
+<div id="singlePrintArea" aria-hidden="true"></div>
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
 <script>
 "use strict";
@@ -1304,14 +1335,77 @@ document.addEventListener("click",e=>{
     renderDocPickers(); renderAsk("y"); renderAsk("d"); renderAsk("s"); renderCompare("y"); renderCompare("d");
     flash("先生の選択を初期設定（オーソモレキュラー医ほか）に戻しました。");
   }
+  const pb=e.target.closest("[data-printans],[data-pdfans]");
+  if(pb){
+    const isPdf=pb.dataset.pdfans!==undefined;
+    printSingleAnswer(pb.dataset.printkind, isPdf?pb.dataset.pdfans:pb.dataset.printans, isPdf?"pdf":"print");
+  }
 });
+let _origTitle=null;
+function cleanupSinglePrint(){
+  document.body.classList.remove("print-single");
+  const area=$("singlePrintArea"); if(area) area.innerHTML="";
+  if(_origTitle!==null){ document.title=_origTitle; _origTitle=null; }
+}
+function runSinglePrint(html,fnameParts,mode){
+  $("singlePrintArea").innerHTML=html;
+  const clean=s=>String(s||"").replace(/[\\/:*?"<>|\r\n]+/g,"_").trim();
+  const fname=fnameParts.filter(Boolean).map(clean).join("_");
+  if(_origTitle===null) _origTitle=document.title;
+  document.title=fname;
+  document.body.classList.add("print-single");
+  if(mode==="pdf") flash("印刷画面が開きます。送信先（プリンター）で「PDFに保存」を選ぶと、PDFファイルとして保存できます。");
+  window.addEventListener("afterprint",cleanupSinglePrint,{once:true});
+  setTimeout(()=>window.print(),30);
+}
+function printWhoText(p){
+  const age=ageOn(p.birth_ym,todayIso());
+  return [p.name?`${p.name}様`:"",p.sex||"",age!=null?`${age}歳`:""].filter(Boolean).join(" / ");
+}
+function printSingleAnswer(k,ansId,mode){
+  const list=listOf(k), c=list.find(x=>x.id===ansId);
+  if(!c){ flash("印刷する回答が見つかりませんでした。","warn"); return; }
+  const p=person(), doc=CATALOG.doctors.find(d=>d.id===c.doctor)||{id:c.doctor,icon:"🩺",name:c.doctor_name||"医師",focus:""};
+  const slotIdx=Math.max(0,selectedDocIds().indexOf(c.doctor));
+  const kindLabel=k==="y"?"特定健診":k==="d"?"毎日の健康記録":"サプリメント相談";
+  const docName=c.doctor_name||doc.name;
+  const who=printWhoText(p);
+  const html=`<div class="sp-head"><div class="sp-title">健康ノート　医師の回答（${esc(kindLabel)}）</div><div class="sp-sub">${who?esc(who)+"　":""}出力日: ${esc(todayIso())}</div></div><div class="doc d${slotIdx}"><h3>${doc.icon} ${esc(docName)}</h3>${doc.focus?`<div class="focus">${esc(doc.focus)}</div>`:""}${answerHtml(c)}</div>`;
+  runSinglePrint(html,["健康ノート",p.name,kindLabel,docName,(c.created_at||todayIso()).slice(0,10)],mode);
+}
+function printSuppList(mode){
+  const p=person(), list=p.supps||[];
+  if(!list.length){ flash("印刷するサプリメントがまだ登録されていません。","warn"); return; }
+  const who=printWhoText(p);
+  const rows=list.map((s,i)=>`<tr><td style="text-align:center;white-space:nowrap">${i+1}</td><td style="font-weight:700">${esc(s.name)}</td><td style="white-space:nowrap">${esc(s.dose||"—")}</td><td>${esc(s.timing||"—")}</td><td>${s.effect?`<div>${esc(s.effect)}</div>`:""}${s.caution?`<div class="sp-warn"><b>⚠ 注意：</b>${esc(s.caution)}</div>`:""}${!s.effect&&!s.caution?"—":""}</td></tr>`).join("");
+  const medsHtml=(p.meds||[]).length?`<div class="sp-meds"><b>併用中の処方薬：</b>${p.meds.map(esc).join("、")}</div>`:"";
+  const html=`<div class="sp-head"><div class="sp-title">健康ノート　服用しているサプリメント一覧</div><div class="sp-sub">${who?esc(who)+"　":""}出力日: ${esc(todayIso())}（全${list.length}件）</div></div><table class="sp-table"><thead><tr><th>No.</th><th>サプリメント名</th><th>1回の個数</th><th>服用時間</th><th>機能・注意点</th></tr></thead><tbody>${rows}</tbody></table>${medsHtml}`;
+  runSinglePrint(html,["健康ノート",p.name,"サプリメント一覧",todayIso()],mode);
+}
+function printAllSuppAnswers(mode){
+  const p=person(), docs=selectedDoctors(), all=[...listOf("s")].reverse();
+  const blocks=docs.map((d,i)=>{
+    const mine=all.filter(c=>c.doctor===d.id), c=mine.find(x=>x.id===compareSel["s"+d.id])||mine[0];
+    if(!c) return "";
+    return `<div class="doc d${i} ${i?"sp-doc-sep":""}"><h3>${d.icon} ${esc(c.doctor_name||d.name)}</h3>${d.focus?`<div class="focus">${esc(d.focus)}</div>`:""}${answerHtml(c)}</div>`;
+  }).filter(Boolean);
+  if(!blocks.length){ flash("印刷するサプリ相談の回答がまだありません。","warn"); return; }
+  const who=printWhoText(p);
+  const html=`<div class="sp-head"><div class="sp-title">健康ノート　サプリメント相談の回答（全員分）</div><div class="sp-sub">${who?esc(who)+"　":""}出力日: ${esc(todayIso())}（${blocks.length}名）</div></div>${blocks.join("")}`;
+  runSinglePrint(html,["健康ノート",p.name,"サプリメント相談_全員分",todayIso()],mode);
+}
+$("suppPrint").onclick=()=>printSuppList("print");
+$("suppPdf").onclick=()=>printSuppList("pdf");
+$("sPrintAll").onclick=()=>printAllSuppAnswers("print");
+$("sPdfAll").onclick=()=>printAllSuppAnswers("pdf");
+const printBtnsHtml=(k,c)=>c?`<button class="btn sm" data-printans="${esc(c.id)}" data-printkind="${k}" title="この先生の回答だけを印刷">🖨 印刷</button><button class="btn sm" data-pdfans="${esc(c.id)}" data-printkind="${k}" title="この先生の回答だけをPDF出力">📄 PDF出力</button>`:"";
 function renderAsk(k){
   setAiNotes();
   const docs=selectedDoctors(), all=[...listOf(k)].reverse();
   $(k+"AskGrid").innerHTML=docs.map((d,i)=>{ const st=askState[pid+k+d.id]||{}, mine=all.filter(c=>c.doctor===d.id), c=k==="s"?(mine.find(x=>x.id===compareSel[k+d.id])||mine[0]):mine[0];
     return `<div class="doc d${i}"><h3>${d.icon} ${esc(d.name)}</h3><div class="focus">${esc(d.focus)}</div>
     <div class="row noprint" style="margin:.5rem 0"><button class="btn primary" data-ask="${d.id}" ${st.busy?"disabled":""}>この先生に聞く</button>${st.busy?`<span><span class="spin"></span>聞いています…（1〜2分かかります）</span>`:""}
-    ${k==="s"&&mine.length?`<select data-sdoc="${d.id}" style="max-width:100%">${mine.map(x=>`<option value="${esc(x.id)}" ${x.id===c.id?"selected":""}>${esc(x.created_at.slice(0,16))}</option>`).join("")}</select><button class="link" data-delsans="${esc(c.id)}">この回答を消す</button>`:""}</div>
+    ${k==="s"&&mine.length?`<select data-sdoc="${d.id}" style="max-width:100%">${mine.map(x=>`<option value="${esc(x.id)}" ${x.id===c.id?"selected":""}>${esc(x.created_at.slice(0,16))}</option>`).join("")}</select><button class="link" data-delsans="${esc(c.id)}">この回答を消す</button>`:""}${printBtnsHtml(k,c)}</div>
     ${st.error?`<div class="msg err">${esc(st.error)}</div>`:""}${c?answerHtml(c):`<p class="muted">まだ回答がありません。</p>`}</div>`; }).join("");
 }
 async function ask(k,ids){
@@ -1348,7 +1442,7 @@ function renderCompare(k){
   $(k+"CompareGrid").className="docgrid"+($(k+"LayoutSel").value==="2"?" two":"");
   $(k+"CompareGrid").innerHTML=selectedDoctors().map((d,i)=>{ const mine=all.filter(c=>c.doctor===d.id), cur=mine.find(c=>c.id===compareSel[k+d.id])||mine[0];
     return `<div class="doc d${i} ${cur?"":"hideprint"}"><h3>${d.icon} ${esc(d.name)}</h3>
-    <div class="row noprint" style="margin:.4rem 0">${mine.length?`<select data-doc="${d.id}" style="max-width:100%">${mine.map(c=>`<option value="${esc(c.id)}" ${c.id===cur.id?"selected":""}>${esc(c.created_at.slice(0,16))}</option>`).join("")}</select><button class="link" data-delans="${esc(cur.id)}">この回答を消す</button>`:""}</div>
+    <div class="row noprint" style="margin:.4rem 0">${mine.length?`<select data-doc="${d.id}" style="max-width:100%">${mine.map(c=>`<option value="${esc(c.id)}" ${c.id===cur.id?"selected":""}>${esc(c.created_at.slice(0,16))}</option>`).join("")}</select>${printBtnsHtml(k,cur)}<button class="link" data-delans="${esc(cur.id)}">この回答を消す</button>`:""}</div>
     ${cur?answerHtml(cur):`<p class="muted">この先生の回答はまだありません。「AIに相談」から聞いてください。</p>`}</div>`; }).join("");
 }
 for(const k of ["y","d","s"]){
