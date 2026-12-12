@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スプレッドシート連携ガイド（健康ノート v3.4）</title>
+<style>
+@page{size:A4;margin:16mm 15mm 16mm}
+:root{--ink:#1d2a33;--sub:#56646e;--line:#cfd8dd;--accent:#0f6e6e;--soft:#e6f2f1}
+*{box-sizing:border-box}
+html{background:#e9eef0}
+body{font-family:"Yu Gothic","Yu Gothic UI","Meiryo","Hiragino Sans","Noto Sans CJK JP",sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.75;margin:0}
+.page{background:#fff;max-width:210mm;margin:18px auto;padding:16mm 15mm;box-shadow:0 1px 8px rgba(0,0,0,.12)}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff;padding:8px 16px;display:flex;gap:14px;align-items:center;font-size:10pt}
+.toolbar button{font:inherit;font-weight:700;background:#fff;color:var(--accent);border:0;border-radius:5px;padding:7px 16px;cursor:pointer}
+.cover{border-bottom:3px solid var(--accent);padding-bottom:10mm;margin-bottom:8mm}
+.cover .kind{color:var(--accent);font-weight:700;letter-spacing:.2em;font-size:10pt}
+.cover h1{font-size:24pt;line-height:1.3;margin:4mm 0 2mm}
+.cover .sub{font-size:12pt;color:var(--sub)}
+.cover table{margin-top:8mm;width:auto}
+h2{font-size:15pt;color:#fff;background:var(--accent);padding:2mm 4mm;margin:10mm 0 4mm;border-radius:3px}
+h3{font-size:12pt;border-left:5px solid var(--accent);padding-left:3mm;margin:7mm 0 2mm}
+h4{font-size:10.5pt;margin:5mm 0 1mm;color:var(--accent)}
+p{margin:1.5mm 0}
+ul,ol{margin:1.5mm 0;padding-left:6mm}
+li{margin:.6mm 0}
+table{border-collapse:collapse;width:100%;margin:2.5mm 0;font-size:9.5pt}
+th,td{border:1px solid var(--line);padding:1.2mm 2mm;vertical-align:top;text-align:left}
+th{background:#eaf0f2;font-weight:700;white-space:nowrap}
+tr{break-inside:avoid}
+code,pre{font-family:Consolas,"MS Gothic",monospace;font-size:9pt}
+code{background:#eef2f4;padding:0 1mm;border-radius:2px;overflow-wrap:anywhere}
+pre{background:#f3f6f7;border:1px solid var(--line);border-radius:3px;padding:2.5mm 3mm;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;break-inside:avoid}
+figure{margin:3mm 0 4mm;break-inside:avoid}
+figure img{width:100%;border:1px solid var(--line);border-radius:3px;display:block}
+figcaption{font-size:9pt;color:var(--sub);margin-top:1mm}
+.note{background:var(--soft);border-left:4px solid var(--accent);padding:2mm 3mm;margin:3mm 0;break-inside:avoid}
+.warn{background:#fff4d6;border-left:4px solid #c98a00;padding:2mm 3mm;margin:3mm 0;break-inside:avoid}
+.btn{display:inline-block;border:1px solid #9fb0b9;border-radius:3px;padding:0 1.5mm;font-size:9.5pt;background:#f7f9fa;white-space:nowrap}
+.toc{columns:2;column-gap:10mm;font-size:10pt}
+.toc a{color:var(--ink);text-decoration:none}
+.toc .l1{font-weight:700;margin-top:1.5mm;break-inside:avoid}
+.toc .l2{padding-left:5mm}
+.flow{display:flex;gap:2mm;align-items:stretch;margin:3mm 0;break-inside:avoid}
+.flow div{flex:1;border:1px solid var(--accent);border-radius:3px;padding:2mm;font-size:9pt;background:var(--soft);text-align:center}
+.flow span{align-self:center;color:var(--accent);font-weight:700}
+.hi{background:#fde4df;color:#a8321d;font-weight:700;padding:0 1mm}.lo{background:#e0ebfb;color:#1f4f9c;font-weight:700;padding:0 1mm}
+@media print{
+ html{background:#fff}.toolbar{display:none}
+ .page{margin:0;padding:0;box-shadow:none;max-width:none}
+ h2{break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h2.brk{break-before:page}
+ h3,h4{break-after:avoid}
+ th,.note,.warn,.flow div,.hi,.lo,code,pre{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+<style>.step{counter-reset:s;list-style:none;padding-left:0}.step>li{counter-increment:s;position:relative;padding:1.5mm 0 1.5mm 11mm;border-bottom:1px dotted var(--line);break-inside:avoid}
+.step>li::before{content:counter(s);position:absolute;left:0;top:1.5mm;width:7mm;height:7mm;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:7mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.url{font-family:Consolas,monospace;font-weight:700;color:var(--accent);overflow-wrap:anywhere}
+.copybar{display:flex;gap:8px;align-items:center;margin:3mm 0 1mm;flex-wrap:wrap}
+.copybtn{font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:5px;padding:7px 16px;cursor:pointer}
+.copybtn.done{background:#2e8b57}
+.codebox{max-height:120mm;overflow:auto;font-size:8.5pt}
+.maker{border:1px solid var(--accent);border-radius:4px;padding:3mm;background:var(--soft);margin:3mm 0;break-inside:avoid}
+.maker label{display:block;font-weight:700;margin-top:2mm}
+.maker input{width:100%;font:inherit;padding:6px 8px;border:1px solid #9fb0b9;border-radius:4px;background:#fff}
+.maker output{display:block;font-family:Consolas,monospace;background:#fff;border:1px dashed var(--accent);border-radius:4px;padding:6px 8px;margin-top:2mm;min-height:2.2em;overflow-wrap:anywhere}
+.maker .msg{font-size:9pt;color:#a8321d;margin-top:1mm}
+@media(max-width:640px){.page{padding:5mm}.toolbar span{display:none}table{font-size:8.5pt}.flow{flex-direction:column}.flow span{transform:rotate(90deg)}}
+@media print{.copybtn,.maker{display:none}.codebox{max-height:none;overflow:visible}}</style>
+</head><body>
+<div class="toolbar"><button onclick="window.print()">PDFで保存 / 印刷</button><span>印刷画面の送信先で「PDFに保存」を選ぶとPDFファイルになります（A4縦）。</span></div>
+<div class="page">
+<div class="cover">
+  <div class="kind">使いたい方だけ</div>
+  <h1>スプレッドシート連携ガイド</h1>
+  <div class="sub">健康ノート v3.4 ― パソコンとスマホで同じデータを使うための準備</div>
+  <p style="margin-top:5mm;color:var(--sub)">2026年12月12日時点の画面で説明しています。Googleの画面は変わることがあります。表示が違うときは、同じ意味のボタンを探してください。</p>
+</div>
+
+<h2>1. スプレッドシート連携でできること</h2>
+<p>健康ノートのデータは、ふだんは<b>開いた端末（パソコンやスマホ）のブラウザの中</b>だけに保存されます。そのため、パソコンで入れた記録はスマホには出てきません。</p>
+<p>スプレッドシート連携を使うと、<b>あなた自身のGoogleスプレッドシート</b>にデータが保存され、次のことができるようになります。</p>
+<ul>
+<li>パソコンとスマホで<b>同じデータ</b>を見たり入力したりできる</li>
+<li>端末が壊れたり買い替えたりしても、データが<b>スプレッドシートに残る</b></li>
+<li>健診の数値や毎日の記録を、スプレッドシートの表として<b>見られる</b></li>
+</ul>
+<div class="note">使わなくても、健康ノートはそのまま使えます。1台だけで使う方は、この準備は必要ありません。</div>
+<table>
+<tr><th>必要なもの</th><td>Googleアカウント（Gmailのアドレス）、パソコン（準備はパソコンで行います）</td></tr>
+<tr><th>かかる時間</th><td>最初の1回だけ、15分ほど</td></tr>
+<tr><th>費用</th><td>かかりません</td></tr>
+<tr><th>データの置き場所</th><td>あなたのGoogleドライブの中のスプレッドシート。アプリの作者を含め、ほかの人には見えません</td></tr>
+</table>
+
+<h2>2. 全体の流れ</h2>
+<div class="flow">
+<div>① スプレッドシートを作る</div><span>›</span>
+<div>② スクリプトを貼り付けて合言葉を決める</div><span>›</span>
+<div>③ ウェブアプリとして公開（デプロイ）</div><span>›</span>
+<div>④ 接続コードを作ってアプリに貼る</div><span>›</span>
+<div>⑤ スマホにも同じコードを貼る</div>
+</div>
+<p>①〜④はパソコンで1回だけ行います。⑤は使いたい端末ごとに行います。</p>
+
+<h2>3. パソコンでの準備（1台目）</h2>
+<h3>3.1 スプレッドシートを作る</h3>
+<ol class="step">
+<li>ブラウザで <span class="url">https://sheets.google.com</span> を開き、Googleアカウントでログインします。</li>
+<li><span class="btn">＋（空白のスプレッドシート）</span> を押して、新しいスプレッドシートを作ります。</li>
+<li>左上の「無題のスプレッドシート」を押し、「健康ノート」など分かる名前に変えます。</li>
+</ol>
+
+<h3>3.2 スクリプトを貼り付けて、合言葉を決める</h3>
+<ol class="step">
+<li>スプレッドシートのメニューで <span class="btn">拡張機能</span> → <span class="btn">Apps Script</span> を押します。新しいタブでスクリプトの編集画面が開きます。</li>
+<li>最初から書いてある文字（<code>function myFunction() {…}</code>）を<b>すべて消します</b>。<br>（画面のどこかを押してから <code>Ctrl</code>＋<code>A</code> で全部選び、<code>Delete</code> キー）</li>
+<li>このガイドの <a href="#code">7章「スクリプト」</a> の <span class="btn">スクリプトをコピー</span> を押し、編集画面に貼り付けます（<code>Ctrl</code>＋<code>V</code>）。</li>
+<li>上から11行目あたりの <code>const PASSWORD = "ここに合言葉";</code> を探し、<code>ここに合言葉</code> の部分を、<b>自分で決めた8文字以上の英数字</b>に書きかえます。<br>例：<code>const PASSWORD = "kenko2026nakano";</code>（<code>"</code> は消さずに残します）</li>
+<li>合言葉は紙などに控えておきます。生年月日や電話番号など、他人に推測されやすいものは避けます。</li>
+<li>上の <span class="btn">💾（プロジェクトを保存）</span> を押します。左上のプロジェクト名は「無題のプロジェクト」のままで構いません（「健康ノート連携」などに変えても構いません）。</li>
+</ol>
+
+<h3>3.3 ウェブアプリとして公開する（デプロイ）</h3>
+<ol class="step">
+<li>右上の青い <span class="btn">デプロイ</span> → <span class="btn">新しいデプロイ</span> を押します。</li>
+<li>「種類の選択」の横の <span class="btn">⚙（歯車）</span> を押し、<span class="btn">ウェブアプリ</span> を選びます。</li>
+<li>次のとおりに設定します。
+<table>
+<tr><th>説明</th><td>空欄のままで構いません（「健康ノート」などでも可）</td></tr>
+<tr><th>次のユーザーとして実行</th><td><b>自分</b>（自分のメールアドレスが表示されているもの）</td></tr>
+<tr><th>アクセスできるユーザー</th><td><b>全員</b>　※「Googleアカウントを持つ全員」ではなく「全員」を選びます</td></tr>
+</table></li>
+<li><span class="btn">デプロイ</span> を押します。</li>
+<li>「ウェブアプリでは、データへのアクセスを許可する必要があります」と出たら <span class="btn">アクセスを承認</span> を押し、自分のGoogleアカウントを選びます。</li>
+<li>「<b>このアプリは Google で確認されていません</b>」と出たら、左下の <span class="btn">詳細</span>（または「詳細を表示」）を押し、いちばん下の <span class="btn">（プロジェクト名）（安全ではないページ）に移動</span> を押します。続く画面で <span class="btn">許可</span>（または「続行」）を押します。</li>
+<li>「デプロイを更新しました」などと出て、<b>ウェブアプリのURL</b>（<code>https://script.google.com/macros/s/…/exec</code>）が表示されます。<span class="btn">コピー</span> を押して、<span class="btn">完了</span> を押します。</li>
+</ol>
+<div class="warn"><b>「確認されていません」という表示について</b><br>Googleの審査を受けていない、個人が作ったスクリプトには必ずこの表示が出ます。このスクリプトは、<b>あなたが今作ったスプレッドシートだけ</b>を読み書きするもので、ほかのファイルやメールには触れません（中身は7章でそのまま確認できます）。</div>
+<div class="note"><b>「全員」にしても大丈夫な理由</b><br>アクセスの設定を「全員」にするのは、健康ノートのアプリからスクリプトを呼び出せるようにするためです。スクリプトは<b>合言葉が一致しない要求をすべて断る</b>ので、URLを知られても合言葉なしではデータを読み書きできません。</div>
+
+<h3>3.4 接続コードを作って、アプリに貼る</h3>
+<p>「接続コード」は、<b>ウェブアプリのURLのうしろに <code>#</code> と合言葉をつなげたもの</b>です。</p>
+<pre>https://script.google.com/macros/s/AKfy……/exec<b>#kenko2026nakano</b></pre>
+<div class="maker">
+<b>接続コードを作る（この画面の中だけで作ります。どこにも送られません）</b>
+<label for="mkUrl">ウェブアプリのURL（…/exec で終わるもの）</label>
+<input id="mkUrl" type="url" placeholder="https://script.google.com/macros/s/……/exec" autocomplete="off">
+<label for="mkPw">合言葉（3.2で決めたもの）</label>
+<input id="mkPw" type="text" placeholder="8文字以上の英数字" autocomplete="off">
+<output id="mkOut">（ここに接続コードが出ます）</output>
+<div class="msg" id="mkMsg"></div>
+<div class="copybar"><button class="copybtn" id="mkCopy" type="button">接続コードをコピー</button></div>
+</div>
+<ol class="step">
+<li>健康ノート（<span class="url">https://fadachijap.github.io/HealthCare_Note/</span>）を開き、右上の <span class="btn">⚙ 設定</span> を押します。</li>
+<li>「<b>Google スプレッドシートに保存する</b>」の欄に接続コードを貼り付け、<span class="btn">接続する</span> を押します。</li>
+<li>「<b>接続しています</b>」と表示されれば完了です。今までの記録がスプレッドシートに保存されます。</li>
+</ol>
+<div class="note">スプレッドシートを開くと、下のタブ（シート）が増えています（6章）。</div>
+
+<h2>4. スマホ（2台目）をつなぐ</h2>
+<ol class="step">
+<li>パソコンの健康ノートの <span class="btn">⚙ 設定</span> で、「接続しています」の下の <span class="btn">接続コードをコピー</span> を押します。</li>
+<li>コピーした接続コードを、<b>自分だけが見られる方法</b>でスマホに送ります（自分あてのメール、自分しか見ないメモアプリなど）。<b>他人あてやグループには送らないでください。</b></li>
+<li>スマホで健康ノートを開き、<span class="btn">⚙ 設定</span> の「Google スプレッドシートに保存する」に貼り付けて <span class="btn">接続する</span> を押します。</li>
+<li>スマホが空なら、スプレッドシートのデータがそのまま入ります。スマホにも記録があった場合は、両方を足し合わせます。</li>
+<li>スマホに送ったメールやメモは、接続できたら消しておきます。</li>
+</ol>
+<div class="note">AIのキーはスプレッドシートには保存されません。スマホでもAIに相談するときは、スマホの「⚙ 設定」でキーをもう一度貼り付けます（<a href="APIキー取得ガイド.html">APIキー取得ガイド</a>）。</div>
+
+<h2>5. 連携中の動き</h2>
+<ul>
+<li>保存や相談をするたびに、数秒後に自動でスプレッドシートへ保存されます。画面右上に「☁ 保存済み 時刻」と出ます。</li>
+<li>アプリを開いたときや、ほかの画面から戻ったときに、スプレッドシートの新しい内容を取り込みます。急ぐときは「⚙ 設定」の <span class="btn">今すぐ保存・更新</span> を押します。</li>
+<li>2台で同時に入力したときは、両方の内容を足し合わせます。同じ日付の記録は、操作している端末の内容を優先します。</li>
+<li>片方の端末で消した記録や回答が、もう片方から戻ってくることがあります。その場合はもう一度消してください。</li>
+</ul>
+
+<h2>6. スプレッドシートにできるタブ</h2>
+<table>
+<tr><th>タブの名前</th><th>中身</th></tr>
+<tr><td>特定健診_年次表</td><td>検査項目×健診日の表（毎年の数値の移り変わり）</td></tr>
+<tr><td>特定健診_データ</td><td>1行に1つの検査値（氏名・健診日・項目・値・判定など）</td></tr>
+<tr><td>特定健診_AI回答</td><td>健診データについてのAIの回答</td></tr>
+<tr><td>毎日の記録_データ</td><td>1行に1日分の血圧・脈拍・血糖値・体重・歩数・食事など</td></tr>
+<tr><td>毎日の記録_AI回答</td><td>毎日の記録についてのAIの回答</td></tr>
+<tr><td>サプリ相談_AI回答</td><td>サプリメントの相談についてのAIの回答</td></tr>
+<tr><td>_アプリ用データ（さわらない）</td><td>隠れたタブ。アプリが読み書きする本体のデータ</td></tr>
+</table>
+<div class="warn">表のタブは<b>見るためのもの</b>です。ここで数字を書きかえても、アプリには反映されません（次の保存で書き直されます）。<b>隠れたタブ「_アプリ用データ（さわらない）」は、消したり書きかえたりしないでください。</b>データを直すときは、アプリの画面で直します。</div>
+
+<h2 id="code">7. スクリプト（Code.gs）</h2>
+<p>3.2で貼り付けるスクリプトです。<span class="btn">スクリプトをコピー</span> を押すと、全文がコピーされます。</p>
+<div class="copybar"><button class="copybtn" id="codeCopy" type="button">スクリプトをコピー</button><span style="font-size:9pt;color:var(--sub)">うまくコピーできないときは、下の枠の中を全部選んでコピーします。</span></div>
+<pre class="codebox" id="codeText">/**
+ * 健康ノート v3.4（HelthChk_Yearly_v3）用 スプレッドシート連携スクリプト
+ *
+ * 使い方（くわしくは「スプレッドシート連携ガイド」）
+ *  1. 下の「合言葉」を、自分で決めた8文字以上の英数字に書きかえる
+ *  2. 右上の「デプロイ」→「新しいデプロイ」→ 種類「ウェブアプリ」
+ *     実行するユーザー: 自分 ／ アクセスできるユーザー: 全員
+ *  3. 表示されたURL（…/exec）のうしろに # と合言葉をつなげたものが「接続コード」
+ *     例) https://script.google.com/macros/s/AKfy…/exec#kenshin2026abc
+ */
+const PASSWORD = "ここに合言葉";          // ← 書きかえる（8文字以上の英数字）
+
+const DATA_SHEET = "_アプリ用データ（さわらない）";
+const CHUNK = 40000;
+const TAB_PREFIXES = ["特定健診_", "毎日の記録_", "サプリ相談_"];   // アプリが書くタブ（これ以外の名前のタブには書かない）
+
+function doPost(e) {
+  let out;
+  try {
+    const req = JSON.parse(e.postData.contents);
+    if (PASSWORD === "ここに合言葉" || PASSWORD.length &lt; 8) throw new Error("スクリプトの合言葉（8文字以上）がまだ設定されていません");
+    if (req.token !== PASSWORD) throw new Error("合言葉が違います");
+    const lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try { out = handle(req); } finally { lock.releaseLock(); }
+  } catch (err) {
+    out = { ok: false, error: String(err &amp;&amp; err.message || err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  return ContentService.createTextOutput("健康ノートの連携スクリプト（v3.4）は動いています。");
+}
+
+function handle(req) {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  let store = book.getSheetByName(DATA_SHEET);
+  if (!store) { store = book.insertSheet(DATA_SHEET); store.hideSheet(); }
+  const rev = Number(store.getRange(1, 1).getValue()) || 0;
+  const read = function () {
+    const last = store.getLastRow();
+    if (last &lt; 2) return null;
+    const text = store.getRange(2, 1, last - 1, 1).getValues().map(function (r) { return r[0]; }).join("");
+    return text ? JSON.parse(text) : null;
+  };
+
+  if (req.action === "load") return { ok: true, rev: rev, data: read() };
+
+  if (req.action === "save") {
+    const current = read();
+    if (current &amp;&amp; req.base !== rev) return { ok: false, conflict: true, rev: rev, data: current };
+    const text = JSON.stringify(req.data);
+    const chunks = [];
+    for (let i = 0; i &lt; text.length; i += CHUNK) chunks.push([text.substr(i, CHUNK)]);
+    store.clearContents();
+    store.getRange(1, 1, chunks.length + 1, 1).setNumberFormat("@");   // 文字として保存（数式にしない）
+    store.getRange(1, 1).setValue(String(rev + 1));
+    store.getRange(2, 1, chunks.length, 1).setValues(chunks);
+    writeTables(book, req.tables || {});
+    return { ok: true, rev: rev + 1 };
+  }
+  throw new Error("不明な操作です");
+}
+
+function writeTables(book, tables) {
+  Object.keys(tables).forEach(function (name) {
+    if (!TAB_PREFIXES.some(function (p) { return name.indexOf(p) === 0; })) return;   // 決まったタブ以外は書かない
+    const rows = tables[name] || [];
+    const sheet = book.getSheetByName(name) || book.insertSheet(name);
+    sheet.clearContents();
+    if (!rows.length) return;
+    const width = rows.reduce(function (m, r) { return Math.max(m, r.length); }, 1);
+    const filled = rows.map(function (r) { const c = r.slice(); while (c.length &lt; width) c.push(""); return c; });
+    sheet.getRange(1, 1, filled.length, width).setValues(filled);
+  });
+}
+</pre>
+
+<h2>8. 困ったとき</h2>
+<table>
+<tr><th>表示・症状</th><th>原因と対処</th></tr>
+<tr><td>接続コードの形が正しくありません</td><td>接続コードが「<code>https://script.google.com/…/exec#合言葉</code>」の形になっていません。URLが <code>/exec</code> で終わっているか、<code>#</code> の前後に空白が入っていないかを確かめます。<code>/dev</code> で終わるURL（テスト用）は使えません。</td></tr>
+<tr><td>合言葉が違います</td><td>接続コードの <code>#</code> のうしろと、スクリプトの <code>PASSWORD</code> が一致していません。大文字・小文字も区別します。</td></tr>
+<tr><td>スクリプトの合言葉（8文字以上）がまだ設定されていません</td><td>スクリプトの <code>ここに合言葉</code> を書きかえていないか、8文字より短くなっています。書きかえて保存したあと、9章の「スクリプトを直したとき」の手順で新しい版を公開します。</td></tr>
+<tr><td>スプレッドシートから正しい返事がありません</td><td>デプロイの設定が違う可能性があります。「アクセスできるユーザー」が<b>全員</b>になっているか確かめます。違っていたら、9章の手順で設定を直して新しい版を公開します。</td></tr>
+<tr><td>スプレッドシートにつながりません</td><td>インターネットにつながっているか確かめます。</td></tr>
+<tr><td>ほかの端末と同時に保存しようとしました</td><td>2台でほぼ同時に保存しました。少し待ってから「今すぐ保存・更新」を押します。</td></tr>
+<tr><td>スマホに記録が出てこない</td><td>スマホの「⚙ 設定」で「接続しています」と出ているか確かめ、「今すぐ保存・更新」を押します。パソコンで入れた直後なら、パソコン側の「☁ 保存済み」が出てから試します。</td></tr>
+<tr><td>サプリ相談のタブができない</td><td>v3.3 以前のスクリプトを使っています。7章のスクリプトに入れ替え、9章の手順で新しい版を公開します（データはそのまま残ります）。</td></tr>
+</table>
+
+<h2>9. あとから変えるとき</h2>
+<h3>スクリプトを直したとき（合言葉の変更・新しいスクリプトへの入れ替え）</h3>
+<ol class="step">
+<li>スプレッドシートの <span class="btn">拡張機能</span> → <span class="btn">Apps Script</span> を開き、スクリプトを直して <span class="btn">💾</span> を押します。</li>
+<li>右上の <span class="btn">デプロイ</span> → <span class="btn">デプロイを管理</span> を押します。</li>
+<li>右上の <span class="btn">✏（編集）</span> を押し、「バージョン」で <span class="btn">新バージョン</span> を選んで <span class="btn">デプロイ</span> を押します。</li>
+<li>この方法なら<b>ウェブアプリのURLは変わりません</b>。合言葉を変えたときだけ、新しい合言葉で接続コードを作り直し、各端末で接続し直します。</li>
+</ol>
+<div class="warn"><b>「新しいデプロイ」を押すとURLが変わります。</b>入れ替えのときは「デプロイを管理」から新しいバージョンを公開してください。</div>
+<h3>接続コードが他人に知られたかもしれないとき</h3>
+<p>上の手順で<b>合言葉を変えて</b>新しいバージョンを公開し、新しい接続コードで各端末を接続し直します。古い接続コードは使えなくなります。</p>
+<h3>連携をやめるとき</h3>
+<p>アプリの「⚙ 設定」で <span class="btn">接続をやめる</span> を押します。端末の中のデータも、スプレッドシートのデータも残ります。スプレッドシートが不要になったら、Googleドライブから削除します。</p>
+
+<h2>10. 安全について</h2>
+<ul>
+<li><b>接続コードは家の鍵と同じです。</b>知っている人は誰でも、あなたの健康データを読み書きできます。他人に教えたり、SNSに書いたりしないでください。</li>
+<li>データは<b>あなたのGoogleアカウントのスプレッドシート</b>にだけ保存されます。アプリの作者がデータを見ることはできません。</li>
+<li>AIのキー、接続コード、文字の大きさなど端末ごとの設定は、スプレッドシートには保存されません。</li>
+<li>スプレッドシートを他人と「共有」すると、その人も健康データを見られます。共有しないでください。</li>
+</ul>
+<p style="margin-top:8mm;color:var(--sub);font-size:9pt">健康ノート v3.4（HelthChk_Yearly_v3）　スプレッドシート連携ガイド　AIの回答は医師の診断ではありません。</p>
+</div>
+<script>
+(function(){
+  function copy(text, btn, label){
+    function ok(){ btn.textContent = "コピーしました"; btn.classList.add("done"); setTimeout(function(){ btn.textContent = label; btn.classList.remove("done"); }, 2000); }
+    function fallback(){
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { alert("コピーできませんでした。枠の中を選んでコピーしてください。"); }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+  }
+  var codeBtn = document.getElementById("codeCopy");
+  codeBtn.onclick = function(){ copy(document.getElementById("codeText").textContent, codeBtn, "スクリプトをコピー"); };
+
+  var u = document.getElementById("mkUrl"), p = document.getElementById("mkPw"), out = document.getElementById("mkOut"),
+      msg = document.getElementById("mkMsg"), mk = document.getElementById("mkCopy");
+  function make(){
+    var url = u.value.trim(), pw = p.value.trim(), m = "";
+    if (url && !/^https:\/\/script\.google\.com\/macros\/s\/[^#\s]+\/exec$/.test(url)) m = "URLは https://script.google.com/macros/s/…/exec の形です（/dev で終わるものは使えません）。";
+    else if (pw && (pw.length < 8 || !/^[A-Za-z0-9]+$/.test(pw))) m = "合言葉は8文字以上の英数字です。";
+    msg.textContent = m;
+    out.textContent = (url && pw && !m) ? url + "#" + pw : "（ここに接続コードが出ます）";
+    return (url && pw && !m) ? out.textContent : "";
+  }
+  u.oninput = make; p.oninput = make;
+  mk.onclick = function(){ var c = make(); if (!c) { msg.textContent = msg.textContent || "URLと合言葉を入れてください。"; return; } copy(c, mk, "接続コードをコピー"); };
+})();
+</script>
+</body>
+</html>
