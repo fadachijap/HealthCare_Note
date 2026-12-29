@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0f6e6e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="健康ノート v3.4">
+<meta name="apple-mobile-web-app-title" content="健康ノート v3.5">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<title>健康ノート v3.4</title>
+<title>健康ノート v3.5</title>
 <style>
 :root{--ink:#1d2a33;--sub:#56646e;--line:#d0d9de;--bg:#f3f6f7;--card:#fff;--accent:#0f6e6e;--accent-soft:#e2f1f0;
 --hi:#fde4df;--hi-ink:#a8321d;--lo:#e0ebfb;--lo-ink:#1f4f9c;--warn:#7a4f00;--warn-bg:#fff4d6;--fs:17px}
@@ -56,6 +56,10 @@ table.data .name{position:sticky;left:0;z-index:2;border-left:1px solid var(--li
 table.data thead .name{z-index:3}
 table.data tr.grp td{background:#dfeceb;font-weight:700;color:#0b4f4f;font-size:.85rem;position:sticky;left:0}
 table.data td.ref{color:var(--sub);font-size:.85rem}
+table.data thead th.cmp{background:var(--accent);color:#fff}table.data td.ref.cmp{background:var(--accent-soft);color:#0b4f4f;font-weight:700}
+.stdbar{border:1px solid var(--line);border-radius:10px;background:#f8fafa;padding:.6rem .8rem;margin-bottom:.7rem;display:grid;gap:.5rem}
+.stdbar .row>b{min-width:9.5rem;font-size:.95rem}
+.stdbar .chip.radio.on::before{content:"● "}
 table.data td.val{padding:0;text-align:right}
 table.data td.val input{width:4.9rem;border:0;border-radius:0;text-align:right;padding:.4rem .45rem;background:transparent;font-variant-numeric:tabular-nums;font-size:1rem}
 table.data td.val.H{background:var(--hi)}table.data td.val.H input{color:var(--hi-ink);font-weight:700}
@@ -174,6 +178,7 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
 .supp-form input[type=text],.supp-form textarea{width:100%}
 .supp-rev{border:1px solid var(--line);border-radius:8px;padding:.65rem .75rem;margin:.55rem 0;background:#fbfdfd}
 @media(max-width:900px){
+ .stdbar .row{gap:.35rem}.stdbar .row>b{width:100%}.stdbar .chip{font-size:.86rem;padding:.3rem .6rem}
  .docpick{grid-template-columns:repeat(2,minmax(0,1fr))}
  #modebar button{font-size:.85rem}#modebar button b{font-size:.95rem;display:block}
  nav{background:#0b5858;border:0}nav button{color:#cfe6e5}nav button.on{color:#fff;background:#0f6e6e;border-top-color:#ffd166}
@@ -210,7 +215,7 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
 </head>
 <body>
 <header>
-  <h1>健康ノート <span class="ver">v3.4</span></h1>
+  <h1>健康ノート <span class="ver">v3.5</span></h1>
   <select id="person" aria-label="対象者"></select>
   <span id="cloud"></span>
   <button class="btn" id="gear" style="min-height:2.2rem;padding:.25rem .7rem">⚙ 設定</button>
@@ -246,9 +251,11 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
       <button class="btn" onclick="window.print()">印刷</button>
       <span id="dirty" class="pill ng" style="display:none">まだ保存していません</span>
     </div>
+    <div class="stdbar noprint" id="stdBar"></div>
+    <div class="noprint" id="stdNote"></div>
     <div id="dataEmpty"></div>
     <div class="scroll"><table class="data" id="dataTable"></table></div>
-    <p class="muted noprint"><span class="legend"><span style="background:var(--hi);color:var(--hi-ink)">基準値より高い</span><span style="background:var(--lo);color:var(--lo-ink)">基準値より低い</span></span>
+    <p class="muted noprint"><span class="legend" id="stdLegend"></span>
     新しい順に10回分まで表示します。数字は直接書き直せます。項目名を押すと説明とグラフが出ます。</p>
   </div>
 </section>
@@ -451,14 +458,14 @@ table.plain{border-collapse:collapse}table.plain th{text-align:left;padding:.35r
     <button class="btn danger" id="wipeBtn">この端末のデータとキーを消す</button>
     <p class="muted">端末を手放すときに使います。スプレッドシート側のデータは消えません。</p>
   </div>
-  <p class="muted">健康ノート v3.4（HelthChk_Yearly_v3）　AIの回答は医師の診断ではありません。</p>
+  <p class="muted">健康ノート v3.5（HelthChk_Yearly_v3）　AIの回答は医師の診断ではありません。</p>
 </section>
 </main>
 <div id="singlePrintArea" aria-hidden="true"></div>
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
 <script>
 "use strict";
-const CATALOG={"items": [{"name": "身長", "group": "身体計測", "unit": "cm", "ref": "—", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "身長です。加齢による低下は骨や姿勢の変化の目安になります。", "custom": false}, {"name": "体重", "group": "身体計測", "unit": "kg", "ref": "—", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "体重の年次変化を確認します。", "custom": false}, {"name": "腹囲", "group": "身体計測", "unit": "cm", "ref": "男性85未満", "lo": null, "hi": 85, "hi_excl": true, "intl": "男性94未満 (WHO)", "desc": "へその高さの腹囲。内臓脂肪の蓄積を推定する指標です。", "custom": false}, {"name": "BMI", "group": "身体計測", "unit": "", "ref": "18.5以上24.9未満", "lo": 18.5, "hi": 24.9, "hi_excl": true, "intl": "18.5〜24.9 (WHO)", "desc": "体重(kg)÷身長(m)²で求める体格指数です。", "custom": false}, {"name": "収縮期血圧", "group": "血圧", "unit": "mmHg", "ref": "130未満", "lo": null, "hi": 130, "hi_excl": true, "intl": "140未満 (WHO)", "desc": "心臓が収縮したとき（上）の血圧です。", "custom": false}, {"name": "拡張期血圧", "group": "血圧", "unit": "mmHg", "ref": "85未満", "lo": null, "hi": 85, "hi_excl": true, "intl": "90未満 (WHO)", "desc": "心臓が拡張したとき（下）の血圧です。", "custom": false}, {"name": "中性脂肪(空腹時)", "group": "脂質代謝", "unit": "mg/dL", "ref": "150未満", "lo": null, "hi": 150, "hi_excl": true, "intl": "—", "desc": "空腹時採血の中性脂肪。糖質・アルコール・脂質の摂り過ぎで上がります。", "custom": false}, {"name": "中性脂肪(随時)", "group": "脂質代謝", "unit": "mg/dL", "ref": "175未満", "lo": null, "hi": 175, "hi_excl": true, "intl": "—", "desc": "食後など随時採血の中性脂肪です。", "custom": false}, {"name": "HDLコレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "40以上", "lo": 40, "hi": null, "hi_excl": false, "intl": "—", "desc": "いわゆる善玉コレステロール。低いと動脈硬化のリスクが上がります。", "custom": false}, {"name": "LDLコレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "120未満", "lo": null, "hi": 120, "hi_excl": true, "intl": "—", "desc": "いわゆる悪玉コレステロール。高いと動脈硬化のリスクが上がります。", "custom": false}, {"name": "総コレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "140〜199", "lo": 140, "hi": 199, "hi_excl": false, "intl": "—", "desc": "血液中のコレステロールの総量です。", "custom": false}, {"name": "AST(GOT)", "group": "肝機能", "unit": "U/L", "ref": "30以下", "lo": null, "hi": 30, "hi_excl": false, "intl": "—", "desc": "肝臓・心筋・筋肉に含まれる酵素。細胞が傷むと上がります。", "custom": false}, {"name": "ALT(GPT)", "group": "肝機能", "unit": "U/L", "ref": "30以下", "lo": null, "hi": 30, "hi_excl": false, "intl": "—", "desc": "主に肝臓に含まれる酵素。脂肪肝などで上がります。", "custom": false}, {"name": "γ-GT", "group": "肝機能", "unit": "U/L", "ref": "50以下", "lo": null, "hi": 50, "hi_excl": false, "intl": "—", "desc": "飲酒や胆道の状態を反映する酵素です。", "custom": false}, {"name": "血清アルブミン", "group": "肝機能", "unit": "g/dL", "ref": "3.9以上", "lo": 3.9, "hi": null, "hi_excl": false, "intl": "—", "desc": "肝臓で作られるたんぱく質。栄養状態の目安です。", "custom": false}, {"name": "空腹時血糖", "group": "糖代謝", "unit": "mg/dL", "ref": "100未満", "lo": null, "hi": 100, "hi_excl": true, "intl": "110未満 (WHO)", "desc": "空腹時の血液中のブドウ糖濃度です。", "custom": false}, {"name": "随時血糖", "group": "糖代謝", "unit": "mg/dL", "ref": "100未満", "lo": null, "hi": 100, "hi_excl": true, "intl": "—", "desc": "食事時間に関係なく測った血糖です。", "custom": false}, {"name": "HbA1c", "group": "糖代謝", "unit": "%", "ref": "5.6未満", "lo": null, "hi": 5.6, "hi_excl": true, "intl": "6.5未満 (WHO)", "desc": "過去1〜2か月の平均的な血糖状態を示します。", "custom": false}, {"name": "尿糖", "group": "糖代謝", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "尿中の糖。血糖が高いと陽性になります。", "custom": false}, {"name": "尿蛋白", "group": "腎機能", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "尿中のたんぱく。腎臓の障害で陽性になります。", "custom": false}, {"name": "尿潜血", "group": "腎機能", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "intl": "—", "desc": "尿中の血液成分。腎臓や尿路の異常で陽性になります。", "custom": false}, {"name": "血清クレアチニン", "group": "腎機能", "unit": "mg/dL", "ref": "1.00以下", "lo": null, "hi": 1.0, "hi_excl": false, "intl": "—", "desc": "筋肉の老廃物。腎機能が下がると上がります。", "custom": false}, {"name": "eGFR", "group": "腎機能", "unit": "mL/min/1.73m²", "ref": "60.0以上", "lo": 60.0, "hi": null, "hi_excl": false, "intl": "—", "desc": "クレアチニン・年齢・性別から推算する腎臓のろ過能力です。", "custom": false}, {"name": "赤血球数", "group": "貧血・その他", "unit": "万/μL", "ref": "400〜539", "lo": 400, "hi": 539, "hi_excl": false, "intl": "—", "desc": "酸素を運ぶ赤血球の数です。", "custom": false}, {"name": "白血球数", "group": "貧血・その他", "unit": "/μL", "ref": "3100〜8400", "lo": 3100, "hi": 8400, "hi_excl": false, "intl": "—", "desc": "免疫を担う白血球の数。感染や炎症で増えます。", "custom": false}, {"name": "血色素量", "group": "貧血・その他", "unit": "g/dL", "ref": "13.1以上", "lo": 13.1, "hi": null, "hi_excl": false, "intl": "男性13.0以上 (WHO)", "desc": "ヘモグロビン量。低いと貧血です。", "custom": false}, {"name": "ヘマトクリット値", "group": "貧血・その他", "unit": "%", "ref": "38.5〜48.9", "lo": 38.5, "hi": 48.9, "hi_excl": false, "intl": "—", "desc": "血液中に占める赤血球の体積の割合です。", "custom": false}, {"name": "血小板数", "group": "貧血・その他", "unit": "万/μL", "ref": "14.5〜32.9", "lo": 14.5, "hi": 32.9, "hi_excl": false, "intl": "—", "desc": "出血を止める血小板の数です。", "custom": false}, {"name": "尿酸", "group": "痛風", "unit": "mg/dL", "ref": "2.1〜7.0", "lo": 2.1, "hi": 7.0, "hi_excl": false, "intl": "—", "desc": "プリン体の老廃物。高いと痛風や腎障害の原因になります。", "custom": false}, {"name": "フェリチン", "group": "追加検査", "unit": "ng/mL", "ref": "13〜277", "lo": 13, "hi": 277, "hi_excl": false, "intl": "—", "desc": "体内の貯蔵鉄の量。炎症や脂肪肝でも高くなります。", "custom": false}, {"name": "25OHビタミンD", "group": "追加検査", "unit": "ng/mL", "ref": "30.0以上で充足", "lo": 30.0, "hi": null, "hi_excl": false, "intl": "—", "desc": "体内のビタミンDの貯蔵量を示します。", "custom": false}], "doctors": [{"id": "ortho", "name": "オーソモレキュラー医", "icon": "🧬", "role": "オーソモレキュラー医学（分子栄養学）の医師", "focus": "栄養素の過不足（たんぱく質、ビタミンB群・D、鉄・フェリチン、亜鉛、マグネシウム等）、血糖変動、酸化・糖化・慢性炎症の観点から読み解き、食事と栄養補給を中心に助言する。"}, {"id": "standard", "name": "日本の標準的な医師", "icon": "🏥", "role": "日本の診療ガイドラインに沿って診療する内科医", "focus": "日本の各学会ガイドラインと特定健診の判定基準に基づき、受診勧奨・経過観察の区別、必要な追加検査、治療開始の目安、生活習慣の改善を助言する。"}, {"id": "preventive", "name": "予防医学の医師", "icon": "⏳", "role": "予防医学・抗加齢医学の医師", "focus": "心血管病・脳卒中・糖尿病・腎臓病・フレイルなど将来のリスクを数年単位の推移から評価し、運動、睡眠、食事、体組成、定期検査の計画を助言する。"}, {"id": "kampo", "name": "漢方医", "icon": "🌿", "role": "漢方・東洋医学の医師", "focus": "気血水・五臓・体質（証）の観点から検査値と自覚症状を読み解き、養生法、食養生、候補となる漢方処方の考え方を助言する。"}, {"id": "sports", "name": "スポーツ医学の医師", "icon": "🏃", "role": "スポーツ医学・運動療法の専門医", "focus": "筋力・心肺機能・関節や骨への負荷・運動処方・疲労回復・運動前後の栄養補給の観点から読み解き、安全で続けやすい運動計画と体調管理を助言する。"}, {"id": "geriatrics", "name": "老齢医療の医師", "icon": "🧓", "role": "老年内科・老齢医療の専門医", "focus": "加齢に伴う生理変化、フレイル・サルコペニア（筋力低下）、転倒・認知症予防、多剤併用（ポリファーマシー）や薬・サプリの整理の観点から、生活の質（QOL）を保つ現実的な助言をする。"}, {"id": "cardio", "name": "循環器内科の医師", "icon": "❤️", "role": "循環器内科の専門医", "focus": "血圧の日内変動、脈拍・不整脈、脂質、動脈硬化や心不全・脳卒中リスクの観点から読み解き、減塩や運動、受診の目安を具体的に助言する。"}, {"id": "diabetes", "name": "糖尿病・内分泌内科の医師", "icon": "🩸", "role": "糖尿病・代謝・内分泌内科の専門医", "focus": "空腹時・食後血糖の推移、HbA1c、インスリン抵抗性、脂質・体重管理、ホルモンの観点から読み解き、食べ方や運動の工夫を助言する。"}, {"id": "gastro", "name": "消化器・肝臓内科の医師", "icon": "🍽️", "role": "消化器・肝臓内科の専門医", "focus": "胃腸の働き、腸内環境、消化吸収、脂肪肝や肝機能（AST/ALT/γ-GT）の観点から読み解き、食事・飲酒・胃腸に負担の少ない服用の工夫を助言する。"}, {"id": "nephro", "name": "腎臓内科の医師", "icon": "💧", "role": "腎臓内科の専門医", "focus": "eGFR・血清クレアチニン・尿蛋白・尿酸や血圧の観点から腎臓を守る管理（減塩、水分、たんぱく質やミネラル・サプリの過剰摂取回避）を助言する。"}, {"id": "nutrition", "name": "管理栄養士・臨床栄養", "icon": "🥗", "role": "臨床栄養学に精通した管理栄養士", "focus": "日々の食事バランス、たんぱく質・食物繊維・ビタミン・ミネラルの過不足、食べ合わせや献立の工夫、サプリメントの補助的な活用法をわかりやすく助言する。"}, {"id": "sleep_mental", "name": "睡眠・心療内科の医師", "icon": "🌙", "role": "睡眠医療・心療内科の専門医", "focus": "睡眠の質、自律神経のバランス、ストレスや疲労、生活リズムの観点から検査値や体調を読み解き、休養と心身の整え方を助言する。"}, {"id": "pharmacist", "name": "薬剤師（服薬・サプリ専門）", "icon": "💊", "role": "臨床薬学とサプリメントに精通した薬剤師", "focus": "処方薬とサプリメントの飲み合わせ・相互作用、成分の重複や過剰摂取、吸収率や胃腸への負担を考慮した服用タイミング（食前・食後など）を専門的に助言する。"}], "findings": ["心電図", "自覚症状", "既往歴", "服薬歴", "総合判定"]};
+const CATALOG={"standards": [{"id": "jp", "name": "基準値", "desc": "健診票に印字された基準値です。"}, {"id": "intl", "name": "国際的な目安", "desc": "WHO（世界保健機関）の基準です。"}, {"id": "ortho", "name": "藤川医師の目標値", "desc": "オーソモレキュラー（分子栄養学）の立場から、藤川徳美医師（ふじかわ心療内科クリニック）が本人のブログで示している目標値・理想値です。学会の診療ガイドラインとは異なる、一人の医師の考え方です。"}], "items": [{"name": "身長", "group": "身体計測", "unit": "cm", "ref": "—", "lo": null, "hi": null, "hi_excl": false, "desc": "身長です。加齢による低下は骨や姿勢の変化の目安になります。", "custom": false}, {"name": "体重", "group": "身体計測", "unit": "kg", "ref": "—", "lo": null, "hi": null, "hi_excl": false, "desc": "体重の年次変化を確認します。", "custom": false}, {"name": "腹囲", "group": "身体計測", "unit": "cm", "ref": "男性85未満", "lo": null, "hi": 85, "hi_excl": true, "desc": "へその高さの腹囲。内臓脂肪の蓄積を推定する指標です。", "custom": false, "std": {"intl": {"ref": "94未満 (WHO)", "lo": null, "hi": 94, "hi_excl": true, "female": {"ref": "80未満 (WHO)", "lo": null, "hi": 80, "hi_excl": true}}}}, {"name": "BMI", "group": "身体計測", "unit": "", "ref": "18.5以上24.9未満", "lo": 18.5, "hi": 24.9, "hi_excl": true, "desc": "体重(kg)÷身長(m)²で求める体格指数です。", "custom": false, "std": {"intl": {"ref": "18.5〜24.9 (WHO)", "lo": 18.5, "hi": 25, "hi_excl": true}}}, {"name": "収縮期血圧", "group": "血圧", "unit": "mmHg", "ref": "130未満", "lo": null, "hi": 130, "hi_excl": true, "desc": "心臓が収縮したとき（上）の血圧です。", "custom": false, "std": {"intl": {"ref": "140未満 (WHO)", "lo": null, "hi": 140, "hi_excl": true}}}, {"name": "拡張期血圧", "group": "血圧", "unit": "mmHg", "ref": "85未満", "lo": null, "hi": 85, "hi_excl": true, "desc": "心臓が拡張したとき（下）の血圧です。", "custom": false, "std": {"intl": {"ref": "90未満 (WHO)", "lo": null, "hi": 90, "hi_excl": true}}}, {"name": "中性脂肪(空腹時)", "group": "脂質代謝", "unit": "mg/dL", "ref": "150未満", "lo": null, "hi": 150, "hi_excl": true, "desc": "空腹時採血の中性脂肪。糖質・アルコール・脂質の摂り過ぎで上がります。", "custom": false}, {"name": "中性脂肪(随時)", "group": "脂質代謝", "unit": "mg/dL", "ref": "175未満", "lo": null, "hi": 175, "hi_excl": true, "desc": "食後など随時採血の中性脂肪です。", "custom": false}, {"name": "HDLコレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "40以上", "lo": 40, "hi": null, "hi_excl": false, "desc": "いわゆる善玉コレステロール。低いと動脈硬化のリスクが上がります。", "custom": false}, {"name": "LDLコレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "120未満", "lo": null, "hi": 120, "hi_excl": true, "desc": "いわゆる悪玉コレステロール。高いと動脈硬化のリスクが上がります。", "custom": false, "std": {"ortho": {"ref": "—", "lo": null, "hi": null, "hi_excl": false, "note": "目標の数値は示されていません（家族性高コレステロール血症を除き下げる必要はないという考え）。診療ガイドラインとは大きく異なるため、高い値は主治医に相談してください。", "src": "https://ameblo.jp/kotetsutokumi/entry-12713780994.html"}}}, {"name": "総コレステロール", "group": "脂質代謝", "unit": "mg/dL", "ref": "140〜199", "lo": 140, "hi": 199, "hi_excl": false, "desc": "血液中のコレステロールの総量です。", "custom": false, "std": {"ortho": {"ref": "151以上（上限なし）", "lo": 151, "hi": null, "hi_excl": false, "note": "150以下を低すぎると見ます。上限の数値は示されていません（家族性高コレステロール血症を除き下げる必要はないという考え）。診療ガイドラインとは大きく異なるため、高い値は主治医に相談してください。", "src": "https://ameblo.jp/kotetsutokumi/entry-12713780994.html"}}}, {"name": "AST(GOT)", "group": "肝機能", "unit": "U/L", "ref": "30以下", "lo": null, "hi": 30, "hi_excl": false, "desc": "肝臓・心筋・筋肉に含まれる酵素。細胞が傷むと上がります。", "custom": false, "std": {"ortho": {"ref": "20前後", "lo": 15, "hi": 25, "hi_excl": false, "note": "原文は「20前後が理想」。色分けは15〜25をこのアプリの目安にしています。低い場合はたんぱく質不足の見方です。", "src": "https://ameblo.jp/kotetsutokumi/entry-12711250063.html"}}}, {"name": "ALT(GPT)", "group": "肝機能", "unit": "U/L", "ref": "30以下", "lo": null, "hi": 30, "hi_excl": false, "desc": "主に肝臓に含まれる酵素。脂肪肝などで上がります。", "custom": false, "std": {"ortho": {"ref": "20前後", "lo": 15, "hi": 25, "hi_excl": false, "note": "原文は「20前後が理想」。色分けは15〜25をこのアプリの目安にしています。低い場合はたんぱく質不足の見方です。", "src": "https://ameblo.jp/kotetsutokumi/entry-12711250063.html"}}}, {"name": "γ-GT", "group": "肝機能", "unit": "U/L", "ref": "50以下", "lo": null, "hi": 50, "hi_excl": false, "desc": "飲酒や胆道の状態を反映する酵素です。", "custom": false, "std": {"ortho": {"ref": "20前後", "lo": 15, "hi": 25, "hi_excl": false, "note": "原文は「20前後が理想」。色分けは15〜25をこのアプリの目安にしています。低い場合はたんぱく質不足の見方です。", "src": "https://ameblo.jp/kotetsutokumi/entry-12711250063.html"}}}, {"name": "血清アルブミン", "group": "肝機能", "unit": "g/dL", "ref": "3.9以上", "lo": 3.9, "hi": null, "hi_excl": false, "desc": "肝臓で作られるたんぱく質。栄養状態の目安です。", "custom": false, "std": {"ortho": {"ref": "4.2以上", "lo": 4.2, "hi": null, "hi_excl": false, "note": "低い場合は、たんぱく質不足や病気・栄養障害を疑う見方です。3.5以下は特に注意とされています。", "src": "https://ameblo.jp/kotetsutokumi/entry-12711250063.html"}}}, {"name": "空腹時血糖", "group": "糖代謝", "unit": "mg/dL", "ref": "100未満", "lo": null, "hi": 100, "hi_excl": true, "desc": "空腹時の血液中のブドウ糖濃度です。", "custom": false, "std": {"intl": {"ref": "110未満 (WHO)", "lo": null, "hi": 110, "hi_excl": true}}}, {"name": "随時血糖", "group": "糖代謝", "unit": "mg/dL", "ref": "100未満", "lo": null, "hi": 100, "hi_excl": true, "desc": "食事時間に関係なく測った血糖です。", "custom": false}, {"name": "HbA1c", "group": "糖代謝", "unit": "%", "ref": "5.6未満", "lo": null, "hi": 5.6, "hi_excl": true, "desc": "過去1〜2か月の平均的な血糖状態を示します。", "custom": false, "std": {"intl": {"ref": "6.5未満 (WHO)", "lo": null, "hi": 6.5, "hi_excl": true}}}, {"name": "尿糖", "group": "糖代謝", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "desc": "尿中の糖。血糖が高いと陽性になります。", "custom": false}, {"name": "尿蛋白", "group": "腎機能", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "desc": "尿中のたんぱく。腎臓の障害で陽性になります。", "custom": false}, {"name": "尿潜血", "group": "腎機能", "unit": "", "ref": "(-)", "lo": null, "hi": null, "hi_excl": false, "desc": "尿中の血液成分。腎臓や尿路の異常で陽性になります。", "custom": false}, {"name": "血清クレアチニン", "group": "腎機能", "unit": "mg/dL", "ref": "1.00以下", "lo": null, "hi": 1.0, "hi_excl": false, "desc": "筋肉の老廃物。腎機能が下がると上がります。", "custom": false}, {"name": "eGFR", "group": "腎機能", "unit": "mL/min/1.73m²", "ref": "60.0以上", "lo": 60.0, "hi": null, "hi_excl": false, "desc": "クレアチニン・年齢・性別から推算する腎臓のろ過能力です。", "custom": false}, {"name": "赤血球数", "group": "貧血・その他", "unit": "万/μL", "ref": "400〜539", "lo": 400, "hi": 539, "hi_excl": false, "desc": "酸素を運ぶ赤血球の数です。", "custom": false}, {"name": "白血球数", "group": "貧血・その他", "unit": "/μL", "ref": "3100〜8400", "lo": 3100, "hi": 8400, "hi_excl": false, "desc": "免疫を担う白血球の数。感染や炎症で増えます。", "custom": false}, {"name": "血色素量", "group": "貧血・その他", "unit": "g/dL", "ref": "13.1以上", "lo": 13.1, "hi": null, "hi_excl": false, "desc": "ヘモグロビン量。低いと貧血です。", "custom": false, "std": {"intl": {"ref": "13.0以上 (WHO)", "lo": 13.0, "hi": null, "hi_excl": false, "female": {"ref": "12.0以上 (WHO)", "lo": 12.0, "hi": null, "hi_excl": false}}}}, {"name": "ヘマトクリット値", "group": "貧血・その他", "unit": "%", "ref": "38.5〜48.9", "lo": 38.5, "hi": 48.9, "hi_excl": false, "desc": "血液中に占める赤血球の体積の割合です。", "custom": false}, {"name": "血小板数", "group": "貧血・その他", "unit": "万/μL", "ref": "14.5〜32.9", "lo": 14.5, "hi": 32.9, "hi_excl": false, "desc": "出血を止める血小板の数です。", "custom": false}, {"name": "尿酸", "group": "痛風", "unit": "mg/dL", "ref": "2.1〜7.0", "lo": 2.1, "hi": 7.0, "hi_excl": false, "desc": "プリン体の老廃物。高いと痛風や腎障害の原因になります。", "custom": false}, {"name": "フェリチン", "group": "追加検査", "unit": "ng/mL", "ref": "13〜277", "lo": 13, "hi": 277, "hi_excl": false, "desc": "体内の貯蔵鉄の量。炎症や脂肪肝でも高くなります。", "custom": false, "std": {"ortho": {"ref": "150〜200", "lo": 150, "hi": 200, "hi_excl": false, "female": {"ref": "100〜150", "lo": 100, "hi": 150, "hi_excl": false}, "note": "男性は200程度、女性は150程度までを鉄補給の目標とする考えです。女性の下限100は対談記事の「100〜150」によります。炎症・脂肪肝・鉄過剰でも上がるため、鉄剤は必ず医師の管理のもとで使ってください。", "src": "https://ameblo.jp/kotetsutokumi/entry-12652822398.html"}}}, {"name": "25OHビタミンD", "group": "追加検査", "unit": "ng/mL", "ref": "30.0以上で充足", "lo": 30.0, "hi": null, "hi_excl": false, "desc": "体内のビタミンDの貯蔵量を示します。", "custom": false, "std": {"ortho": {"ref": "60〜80", "lo": 60, "hi": 80, "hi_excl": false, "note": "30を正常値、60〜80を理想値としています。サプリの摂り過ぎは高カルシウム血症につながるため、血液検査で確かめながら使います。", "src": "https://ameblo.jp/kotetsutokumi/entry-12850598094.html"}}}], "std_by_name": [{"names": ["BUN", "尿素窒素", "UN", "血中尿素窒素", "血清尿素窒素", "尿素窒素(BUN)", "BUN(尿素窒素)", "尿素窒素(UN)"], "std": {"ortho": {"ref": "20（目標）", "lo": 20, "hi": null, "hi_excl": false, "note": "たんぱく質が足りているかの目安で、20未満を不足と見ます。上限は示されていません。腎機能の低下や脱水でも上がるため、高い値を「よい」とは判断できません。高齢の方はアルブミンで見るとされています。", "src": "https://ameblo.jp/kotetsutokumi/entry-12711250063.html"}}}], "doctors": [{"id": "ortho", "name": "オーソモレキュラー医", "icon": "🧬", "role": "オーソモレキュラー医学（分子栄養学）の医師", "focus": "栄養素の過不足（たんぱく質、ビタミンB群・D、鉄・フェリチン、亜鉛、マグネシウム等）、血糖変動、酸化・糖化・慢性炎症の観点から読み解き、食事と栄養補給を中心に助言する。"}, {"id": "standard", "name": "日本の標準的な医師", "icon": "🏥", "role": "日本の診療ガイドラインに沿って診療する内科医", "focus": "日本の各学会ガイドラインと特定健診の判定基準に基づき、受診勧奨・経過観察の区別、必要な追加検査、治療開始の目安、生活習慣の改善を助言する。"}, {"id": "preventive", "name": "予防医学の医師", "icon": "⏳", "role": "予防医学・抗加齢医学の医師", "focus": "心血管病・脳卒中・糖尿病・腎臓病・フレイルなど将来のリスクを数年単位の推移から評価し、運動、睡眠、食事、体組成、定期検査の計画を助言する。"}, {"id": "kampo", "name": "漢方医", "icon": "🌿", "role": "漢方・東洋医学の医師", "focus": "気血水・五臓・体質（証）の観点から検査値と自覚症状を読み解き、養生法、食養生、候補となる漢方処方の考え方を助言する。"}, {"id": "sports", "name": "スポーツ医学の医師", "icon": "🏃", "role": "スポーツ医学・運動療法の専門医", "focus": "筋力・心肺機能・関節や骨への負荷・運動処方・疲労回復・運動前後の栄養補給の観点から読み解き、安全で続けやすい運動計画と体調管理を助言する。"}, {"id": "geriatrics", "name": "老齢医療の医師", "icon": "🧓", "role": "老年内科・老齢医療の専門医", "focus": "加齢に伴う生理変化、フレイル・サルコペニア（筋力低下）、転倒・認知症予防、多剤併用（ポリファーマシー）や薬・サプリの整理の観点から、生活の質（QOL）を保つ現実的な助言をする。"}, {"id": "cardio", "name": "循環器内科の医師", "icon": "❤️", "role": "循環器内科の専門医", "focus": "血圧の日内変動、脈拍・不整脈、脂質、動脈硬化や心不全・脳卒中リスクの観点から読み解き、減塩や運動、受診の目安を具体的に助言する。"}, {"id": "diabetes", "name": "糖尿病・内分泌内科の医師", "icon": "🩸", "role": "糖尿病・代謝・内分泌内科の専門医", "focus": "空腹時・食後血糖の推移、HbA1c、インスリン抵抗性、脂質・体重管理、ホルモンの観点から読み解き、食べ方や運動の工夫を助言する。"}, {"id": "gastro", "name": "消化器・肝臓内科の医師", "icon": "🍽️", "role": "消化器・肝臓内科の専門医", "focus": "胃腸の働き、腸内環境、消化吸収、脂肪肝や肝機能（AST/ALT/γ-GT）の観点から読み解き、食事・飲酒・胃腸に負担の少ない服用の工夫を助言する。"}, {"id": "nephro", "name": "腎臓内科の医師", "icon": "💧", "role": "腎臓内科の専門医", "focus": "eGFR・血清クレアチニン・尿蛋白・尿酸や血圧の観点から腎臓を守る管理（減塩、水分、たんぱく質やミネラル・サプリの過剰摂取回避）を助言する。"}, {"id": "nutrition", "name": "管理栄養士・臨床栄養", "icon": "🥗", "role": "臨床栄養学に精通した管理栄養士", "focus": "日々の食事バランス、たんぱく質・食物繊維・ビタミン・ミネラルの過不足、食べ合わせや献立の工夫、サプリメントの補助的な活用法をわかりやすく助言する。"}, {"id": "sleep_mental", "name": "睡眠・心療内科の医師", "icon": "🌙", "role": "睡眠医療・心療内科の専門医", "focus": "睡眠の質、自律神経のバランス、ストレスや疲労、生活リズムの観点から検査値や体調を読み解き、休養と心身の整え方を助言する。"}, {"id": "pharmacist", "name": "薬剤師（服薬・サプリ専門）", "icon": "💊", "role": "臨床薬学とサプリメントに精通した薬剤師", "focus": "処方薬とサプリメントの飲み合わせ・相互作用、成分の重複や過剰摂取、吸収率や胃腸への負担を考慮した服用タイミング（食前・食後など）を専門的に助言する。"}], "findings": ["心電図", "自覚症状", "既往歴", "服薬歴", "総合判定"]};
 const DISCLAIMER="※このAI回答は医師による診断ではありません。治療や服薬の判断は必ず医療機関に相談してください。";
 const PROVIDERS=[{id:"gemini",name:"Gemini（Google）"},{id:"anthropic",name:"Claude（Anthropic）"},{id:"openai",name:"ChatGPT（OpenAI）"}];
 const CONDITIONS=["高血圧症","糖尿病","高血糖（糖尿病予備群）","脂質異常症（コレステロール・中性脂肪）","心臓の病気","脳卒中（脳梗塞・脳出血）","腎臓の病気","肝臓の病気","痛風・高尿酸血症","骨粗しょう症","貧血","がん","ぜんそく・肺の病気","不眠","便秘"];
@@ -507,7 +514,7 @@ function normalize(d){
 }
 const DEFAULT_DOCS=["ortho","standard","preventive","kampo"];
 let DB=normalize(store.get(LS_DATA))||normalize({people:[]});
-let CFG=Object.assign({keys:{},provider:"",models:{},font:"m",gas:"",cloudRev:null,cloudDirty:false,lastBackup:"",pid:"",mode:"yearly",doctors:[...DEFAULT_DOCS]},store.get(LS_CFG)||{});
+let CFG=Object.assign({keys:{},provider:"",models:{},font:"m",gas:"",cloudRev:null,cloudDirty:false,lastBackup:"",pid:"",mode:"yearly",doctors:[...DEFAULT_DOCS],stdShow:null,stdCmp:"jp"},store.get(LS_CFG)||{});
 const docById=id=>CATALOG.doctors.find(d=>d.id===id)||CATALOG.doctors[0];
 function selectedDocIds(){
   const a=Array.isArray(CFG.doctors)&&CFG.doctors.length===4?CFG.doctors:DEFAULT_DOCS;
@@ -522,7 +529,21 @@ const person=()=>DB.people.find(p=>p.id===pid)||DB.people[0];
 const ITEMS=()=>CATALOG.items.map(i=>({...i,...(DB.item_edits[i.name]||{})})).concat(DB.custom_items.map(i=>({...i,custom:true})));
 const itemOf=name=>ITEMS().find(i=>i.name===name);
 const isEmptyPerson=p=>!p.name&&!p.checkups.length&&!p.consultations.length&&!Object.keys(p.daily).length&&!p.daily_consults.length&&!p.meds.length&&!p.supps.length&&!p.supp_consults.length&&!p.conditions.length;
-function judge(item,value){
+/* ---------- 比べる基準（基準値 jp / 国際的な目安 intl / 藤川医師の目標値 ortho） ---------- */
+const STD=CATALOG.standards, NO_STD={ref:"—",lo:null,hi:null,hi_excl:false};
+const cmpId=()=>STD.some(s=>s.id===CFG.stdCmp)?CFG.stdCmp:"jp";
+const stdName=id=>STD.find(s=>s.id===id).name;
+const stdShown=id=>CFG.stdShow?!!CFG.stdShow[id]:!matchMedia("(max-width:900px)").matches; // 未設定なら、パソコンは全部表示・スマホは隠す
+const nameKey=s=>String(s||"").normalize("NFKC").replace(/\s/g,"").toUpperCase();
+function stdOf(item,id,sex=person().sex){ // 項目 item の基準 id を {ref,lo,hi,hi_excl,note,src} で返す
+  if(!item) return NO_STD;
+  if(id==="jp") return item;
+  const byName=CATALOG.std_by_name.find(x=>x.names.some(n=>nameKey(n)===nameKey(item.name)));
+  const s=(item.std||(byName||{}).std||{})[id]; if(!s) return NO_STD;
+  return sex==="女性"&&s.female?{...s,...s.female}:s;
+}
+const judgeBy=(item,value,id=cmpId(),sex)=>judge(stdOf(item,id,sex),value);
+function judge(item,value){ // item は {ref,lo,hi,hi_excl} を持つもの（検査項目そのもの、または stdOf の結果）
   const t=String(value??"").trim(); if(!t||!item) return "";
   if((item.ref||"").startsWith("(-)")) return ["(-)","-","－","(－)","陰性"].includes(t)?"":"H";
   const n=Number(t.replace(/,/g,"")); if(Number.isNaN(n)) return "";
@@ -589,37 +610,72 @@ $("guideCard").onclick=e=>{ if(e.target.dataset.go) showTab(e.target.dataset.go)
 
 /* ---------- 健診データ ---------- */
 const shown=()=>draft.slice(-10).reverse();
+function renderStdBar(){
+  const cmp=cmpId();
+  $("stdBar").innerHTML=`<div class="row" role="group" aria-label="表に出す基準"><b>表に出す基準</b>${STD.map(s=>`<button class="chip ${stdShown(s.id)?"on":""}" aria-pressed="${stdShown(s.id)}" data-stdshow="${s.id}">${esc(s.name)}</button>`).join("")}</div>
+    <div class="row" role="radiogroup" aria-label="結果と比べる基準"><b>結果と比べる基準</b>${STD.map(s=>`<button class="chip radio ${s.id===cmp?"on":""}" role="radio" aria-checked="${s.id===cmp}" data-stdcmp="${s.id}">${esc(s.name)}</button>`).join("")}<button class="link" data-stdinfo="1">基準の説明と出典</button></div>`;
+  $("stdLegend").innerHTML=`<span style="background:var(--hi);color:var(--hi-ink)">${esc(stdName(cmp))}より高い</span><span style="background:var(--lo);color:var(--lo-ink)">${esc(stdName(cmp))}より低い</span>`;
+}
+function renderStdNote(){ // 選んだ基準では色が付かないが、健診票の基準値を外れている値を見落とさないように知らせる
+  const cmp=cmpId(), c=draft[draft.length-1]; let h="";
+  if(cmp!=="jp"&&c){
+    const miss=ITEMS().filter(it=>judge(it,c.values[it.name])&&!judgeBy(it,c.values[it.name]));
+    h+=`<p class="muted">いまは「${esc(stdName(cmp))}」と比べています。この基準に数値がない項目（—）には色が付きません。</p>`;
+    if(miss.length) h+=`<div class="msg warn"><b>色が付いていなくても、${esc(c.date)} の健診で「基準値」を外れている項目があります：</b>${miss.map(it=>`${esc(it.name)} ${esc(c.values[it.name])}（基準値 ${esc(it.ref)}）`).join("、")}</div>`;
+    if(cmp==="ortho") h+=`<p class="muted">藤川医師の目標値は、学会の診療ガイドラインとは異なる一人の医師の考え方です。治療や薬・サプリの判断は主治医に相談してください。</p>`;
+  }
+  $("stdNote").innerHTML=h;
+}
+function showStdInfo(){
+  const rows=[...ITEMS(),...CATALOG.std_by_name.filter(x=>!ITEMS().some(i=>x.names.some(n=>nameKey(n)===nameKey(i.name)))).map(x=>({name:x.names[0],unit:"mg/dL",std:x.std}))]
+    .map(it=>[it,stdOf(it,"ortho")]).filter(([,s])=>s.src);
+  dialog(`<h2>基準の説明と出典</h2>${STD.map(s=>`<p><b>${esc(s.name)}</b><br>${esc(s.desc)}</p>`).join("")}
+    <h3 style="margin:.6rem 0">藤川医師の目標値（${esc(person().sex)}）</h3>
+    ${rows.map(([it,s])=>`<p><b>${esc(it.name)}　${esc(s.ref)}</b> <span class="muted">${s.ref==="—"?"":esc(it.unit)}</span><br>${esc(s.note)} <a href="${esc(s.src)}" target="_blank" rel="noopener">出典</a></p>`).join("")}
+    <p class="muted">上にない項目は、本人の記事で数値を確認できなかったため「—」としています。BUN（尿素窒素）は「＋ 検査項目を追加」で「BUN」と入れると、目標値も表示されます。</p>`);
+}
+$("stdBar").onclick=e=>{
+  const d=e.target.dataset;
+  if(d.stdinfo) return showStdInfo();
+  if(d.stdshow) CFG.stdShow={...Object.fromEntries(STD.map(s=>[s.id,stdShown(s.id)])),[d.stdshow]:!stdShown(d.stdshow)};
+  else if(d.stdcmp) CFG.stdCmp=d.stdcmp;
+  else return;
+  saveCfg(); renderData();
+  $("stdBar").querySelector(d.stdshow?`[data-stdshow="${d.stdshow}"]`:`[data-stdcmp="${d.stdcmp}"]`).focus();
+};
 function renderData(){
-  const p=person(), cols=shown();
-  $("dataPrintHead").textContent=`特定健診の記録　${p.name}（${(p.birth_ym||"").replace("-","年")}${p.birth_ym?"月":""}生まれ・${p.sex||""}）`;
+  const p=person(), cols=shown(), cmp=cmpId(), refs=STD.filter(s=>stdShown(s.id)), cc=s=>s.id===cmp?" cmp":"";
+  renderStdBar(); renderStdNote();
+  $("dataPrintHead").textContent=`特定健診の記録　${p.name}（${(p.birth_ym||"").replace("-","年")}${p.birth_ym?"月":""}生まれ・${p.sex||""}）　色分け：${stdName(cmp)}`;
   $("dataEmpty").innerHTML=cols.length?"":`<div class="msg warn">まだ健診データがありません。「健診票を読み取る」で写真から登録するか、「＋ 健診の回を追加」で手入力してください。</div>`;
   if(!cols.length){ $("dataTable").innerHTML=""; return; }
-  let h=`<thead><tr><th class="name">検査項目</th><th class="wide">単位</th><th class="wide">基準値</th><th class="wide">国際的な目安</th>`;
+  const blank=`<td class="wide"></td>`+refs.map(()=>`<td></td>`).join(""), span=2+refs.length+cols.length;
+  let h=`<thead><tr><th class="name">検査項目</th><th class="wide">単位</th>${refs.map(s=>`<th class="${cc(s).trim()}">${esc(s.name)}</th>`).join("")}`;
   for(const c of cols) h+=`<th>${esc(c.date)}<br><span class="noprint"><button class="link" data-editdate="${c.date}">日付</button><button class="link" data-delcheck="${c.date}">削除</button></span></th>`;
-  h+=`</tr></thead><tbody><tr><td class="name">健診を受けた所</td><td class="wide" colspan="3"></td>`;
+  h+=`</tr></thead><tbody><tr><td class="name">健診を受けた所</td>${blank}`;
   for(const c of cols) h+=`<td class="val"><input data-f="facility" data-d="${c.date}" value="${esc(c.facility||"")}" style="text-align:center"></td>`;
   h+=`</tr>`;
   let last="";
   for(const it of ITEMS()){
-    if(it.group!==last){ h+=`<tr class="grp"><td colspan="${4+cols.length}">${esc(it.group)}</td></tr>`; last=it.group; }
-    h+=`<tr><td class="name"><button class="link noprint" data-info="${esc(it.name)}" style="font-size:.95rem;text-align:left;color:var(--ink);text-decoration:underline dotted">${esc(it.name)}</button><span class="printhead" style="font-size:10px;font-weight:400;margin:0">${esc(it.name)}</span></td><td class="ref wide">${esc(it.unit)}</td><td class="ref wide">${esc(it.ref)}</td><td class="ref wide">${esc(it.intl||"—")}</td>`;
-    for(const c of cols){ const v=c.values[it.name]||""; h+=`<td class="val ${judge(it,v)}"><input inputmode="decimal" data-v="${esc(it.name)}" data-d="${c.date}" value="${esc(v)}"></td>`; }
+    if(it.group!==last){ h+=`<tr class="grp"><td colspan="${span}">${esc(it.group)}</td></tr>`; last=it.group; }
+    h+=`<tr><td class="name"><button class="link noprint" data-info="${esc(it.name)}" style="font-size:.95rem;text-align:left;color:var(--ink);text-decoration:underline dotted">${esc(it.name)}</button><span class="printhead" style="font-size:10px;font-weight:400;margin:0">${esc(it.name)}</span></td><td class="ref wide">${esc(it.unit)}</td>${refs.map(s=>`<td class="ref${cc(s)}">${esc(stdOf(it,s.id).ref)}</td>`).join("")}`;
+    for(const c of cols){ const v=c.values[it.name]||""; h+=`<td class="val ${judgeBy(it,v)}"><input inputmode="decimal" data-v="${esc(it.name)}" data-d="${c.date}" value="${esc(v)}"></td>`; }
     h+=`</tr>`;
   }
-  h+=`<tr class="grp"><td colspan="${4+cols.length}">所見・メモ</td></tr>`;
+  h+=`<tr class="grp"><td colspan="${span}">所見・メモ</td></tr>`;
   for(const f of CATALOG.findings){
-    h+=`<tr><td class="name">${esc(f)}</td><td class="wide" colspan="3"></td>`;
+    h+=`<tr><td class="name">${esc(f)}</td>${blank}`;
     for(const c of cols) h+=`<td class="txt"><textarea data-fd="${esc(f)}" data-d="${c.date}" rows="2">${esc(c.findings[f]||"")}</textarea></td>`;
     h+=`</tr>`;
   }
-  h+=`<tr><td class="name">気づいたこと<br><span class="muted" style="font-size:.75rem">AIにも伝えます</span></td><td class="wide" colspan="3"></td>`;
+  h+=`<tr><td class="name">気づいたこと<br><span class="muted" style="font-size:.75rem">AIにも伝えます</span></td>${blank}`;
   for(const c of cols) h+=`<td class="txt"><textarea data-f="notes" data-d="${c.date}" rows="2">${esc(c.notes||"")}</textarea></td>`;
   h+=`</tr></tbody>`;
   $("dataTable").innerHTML=h;
 }
 $("dataTable").addEventListener("input",e=>{
   const t=e.target, c=draft.find(x=>x.date===t.dataset.d); if(!c) return;
-  if(t.dataset.v){ c.values[t.dataset.v]=t.value.trim(); t.parentElement.className="val "+judge(itemOf(t.dataset.v),t.value); }
+  if(t.dataset.v){ c.values[t.dataset.v]=t.value.trim(); t.parentElement.className="val "+judgeBy(itemOf(t.dataset.v),t.value); renderStdNote(); }
   else if(t.dataset.fd) c.findings[t.dataset.fd]=t.value;
   else if(t.dataset.f) c[t.dataset.f]=t.value;
   setDirty(true);
@@ -645,7 +701,7 @@ $("addCheckup").onclick=()=>{
 function addCustomItem(it){
   const name=String(it.name||"").trim(); if(!name) throw new Error("項目名を入力してください。"); if(itemOf(name)) return false;
   const num=v=>{ const n=parseFloat(v); return Number.isNaN(n)?null:n };
-  DB.custom_items.push({name,group:String(it.group||"追加検査"),unit:String(it.unit||""),ref:String(it.ref||"—"),lo:num(it.lo),hi:num(it.hi),hi_excl:false,intl:"—",desc:String(it.desc||"追加した検査項目です。")});
+  DB.custom_items.push({name,group:String(it.group||"追加検査"),unit:String(it.unit||""),ref:String(it.ref||"—"),lo:num(it.lo),hi:num(it.hi),hi_excl:false,desc:String(it.desc||"追加した検査項目です。")});
   return true;
 }
 $("addItem").onclick=()=>{
@@ -657,27 +713,27 @@ $("addItem").onclick=()=>{
   $("okItem").onclick=()=>guard(async()=>{ if(!addCustomItem({name:$("niName").value,unit:$("niUnit").value,ref:$("niRef").value,lo:$("niLo").value,hi:$("niHi").value})) throw new Error("同じ名前の項目が既にあります。"); saveDB(); $("dlg").close(); refresh(true); });
 };
 function showItem(name){
-  const it=itemOf(name);
+  const it=itemOf(name), cmp=cmpId(), st=stdOf(it,cmp), ranged=st.lo!=null||st.hi!=null;
   const good=draft.slice(-10).filter(c=>c.values[name]&&!Number.isNaN(Number(c.values[name]))).map(c=>({d:c.date,v:Number(c.values[name])}));
   let g="";
   if(good.length){
-    const W=680,H=320,L=56,R=20,T=24,B=40; let ys=good.map(p=>p.v); if(it.lo!=null) ys.push(it.lo); if(it.hi!=null) ys.push(it.hi);
+    const W=680,H=320,L=56,R=20,T=24,B=40; let ys=good.map(p=>p.v); if(st.lo!=null) ys.push(st.lo); if(st.hi!=null) ys.push(st.hi);
     let lo=Math.min(...ys), hi=Math.max(...ys); const pad=(hi-lo||Math.abs(hi)||1)*0.12; lo-=pad; hi+=pad;
     const x=i=>good.length===1?(L+W-R)/2:L+(W-L-R)*i/(good.length-1), y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
     g=`<svg viewBox="0 0 ${W} ${H}" style="width:100%"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="#fbfcfc" stroke="#d7dee3"/>`;
-    const bt=it.hi!=null?y(it.hi):T, bb=it.lo!=null?y(it.lo):H-B;
-    if(it.lo!=null||it.hi!=null) g+=`<rect x="${L}" y="${bt}" width="${W-L-R}" height="${bb-bt}" fill="#e2f1f0"/>`;
+    const bt=st.hi!=null?y(st.hi):T, bb=st.lo!=null?y(st.lo):H-B;
+    if(st.lo!=null||st.hi!=null) g+=`<rect x="${L}" y="${bt}" width="${W-L-R}" height="${bb-bt}" fill="#e2f1f0"/>`;
     for(let k=0;k<=4;k++){ const v=lo+(hi-lo)*k/4; g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e4e9ec"/><text x="${L-6}" y="${y(v)+5}" text-anchor="end" font-size="14" fill="#56646e">${+v.toFixed(1)}</text>`; }
     g+=`<polyline fill="none" stroke="#0f6e6e" stroke-width="3" points="${good.map((p,i)=>x(i)+","+y(p.v)).join(" ")}"/>`;
-    good.forEach((p,i)=>{ const f=judge(it,p.v); g+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="6" fill="${f==="H"?"#c8452c":f==="L"?"#2a62b8":"#0f6e6e"}"/><text x="${x(i)}" y="${y(p.v)-12}" text-anchor="middle" font-size="16" font-weight="700">${p.v}</text><text x="${x(i)}" y="${H-B+20}" text-anchor="middle" font-size="14" fill="#56646e">${p.d.slice(0,4)}</text>`; });
-    g+=`</svg><p class="muted">色のついた帯が基準値の範囲です。</p>`;
+    good.forEach((p,i)=>{ const f=judge(st,p.v); g+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="6" fill="${f==="H"?"#c8452c":f==="L"?"#2a62b8":"#0f6e6e"}"/><text x="${x(i)}" y="${y(p.v)-12}" text-anchor="middle" font-size="16" font-weight="700">${p.v}</text><text x="${x(i)}" y="${H-B+20}" text-anchor="middle" font-size="14" fill="#56646e">${p.d.slice(0,4)}</text>`; });
+    g+=`</svg><p class="muted">${ranged?`色のついた帯が「${esc(stdName(cmp))}」の範囲です。`:`「${esc(stdName(cmp))}」に数値がないため、帯は出ません。`}</p>`;
   }
   const mgmt=(it.custom||it.group==="追加検査")?`<hr><h3 style="margin:.4rem 0">基準値の修正</h3>
   <p><label>単位 <input type="text" id="eiUnit" value="${esc(it.unit)}" style="width:6rem"></label> <label>基準値の書き方 <input type="text" id="eiRef" value="${esc(it.ref)}" style="width:10rem"></label></p>
   <p><label>下限 <input type="text" id="eiLo" value="${it.lo??""}" style="width:5rem"></label> <label>上限 <input type="text" id="eiHi" value="${it.hi??""}" style="width:5rem"></label> <span class="muted">下限・上限を入れると色分けに使われます</span></p>
   <div class="row"><button class="btn primary" id="eiSave">基準値を保存</button>${it.custom?`<button class="btn" id="eiDel">この項目を消す</button>`:""}</div>
   ${it.custom?`<p class="muted">「この項目を消す」を押すと、記録した値も一緒に消えます。</p>`:""}`:"";
-  dialog(`<h2>${esc(it.name)} <span class="muted">${esc(it.unit)}</span></h2><p>${esc(it.desc)}</p><p class="muted">基準値: ${esc(it.ref)}　国際的な目安: ${esc(it.intl||"—")}</p>${g}${mgmt}`);
+  dialog(`<h2>${esc(it.name)} <span class="muted">${esc(it.unit)}</span></h2><p>${esc(it.desc)}</p>${STD.map(s=>{ const r=stdOf(it,s.id); return `<p class="muted" style="margin:.25rem 0">${esc(s.name)}: <b>${esc(r.ref)}</b>${r.note?`<br>${esc(r.note)}`:""}${r.src?` <a href="${esc(r.src)}" target="_blank" rel="noopener">出典</a>`:""}</p>`; }).join("")}${g}${mgmt}`);
   if(mgmt){
     $("eiSave").onclick=()=>guard(async()=>{
       const num=v=>{ const n=parseFloat(v); return Number.isNaN(n)?null:n };
@@ -1270,6 +1326,13 @@ function tableText(p,limit=10){
   for(const c of cs){ const ex=Object.entries(c.findings||{}).map(([k,v])=>`${k}: ${v}`); if(c.notes) ex.push(`本人メモ: ${c.notes}`); if(ex.length) lines.push(`[${c.date}] `+ex.join(" / ")); }
   return lines.join("\n");
 }
+function orthoText(p,limit){ // オーソモレキュラー医に渡す、藤川医師の目標値との比較
+  const cs=p.checkups.slice(-limit), lines=[];
+  for(const it of ITEMS()){ const s=stdOf(it,"ortho",p.sex); if(s===NO_STD||s.ref==="—") continue;
+    const c=[...cs].reverse().find(x=>x.values[it.name]); if(!c) continue; const v=c.values[it.name], f=judge(s,v);
+    lines.push(`${it.name}: 目標 ${s.ref.replace("（目標）","")}${it.unit?" "+it.unit:""}、${c.date} の値 ${v}${f==="H"?"（目標より高い）":f==="L"?"（目標より低い）":"（目標の範囲）"}。${s.note}`); }
+  return lines.length?`【参考：藤川徳美医師（オーソモレキュラー）の目標値との比較】\n${lines.join("\n")}\n（これは一人の医師の考え方で、学会の基準ではありません。上の表の基準値とは区別し、どちらの基準で述べているかを明記してください。両者が食い違う項目は、違いと理由、過剰摂取や病気の見落としの注意点も説明してください。）\n\n`:"";
+}
 const COMMON_RULE="専門用語にはやさしい言い換えを添え、高齢の方にも読みやすい文章にしてください。診断を断定せず、医療機関への受診や主治医への相談が必要な点は理由とともに明示してください。薬やサプリメントに触れる場合は一般的な情報にとどめ、開始・中止・変更は医師に相談するよう添えてください。";
 function consultPrompt(kind,p,doc,concern,prev,nDays){
   const refDate=kind==="y"&&p.checkups.length?p.checkups[p.checkups.length-1].date:todayIso(), age=ageOn(p.birth_ym,refDate);
@@ -1284,6 +1347,7 @@ function consultPrompt(kind,p,doc,concern,prev,nDays){
     system+="本人が服用しているサプリメント（種類・1回の個数・服用時間・機能・注意点）と、現在の持病・処方薬・特定健診の結果をもとに、サプリメントの安全な服用や飲み合わせ・タイミングについて日本語で助言します。"+COMMON_RULE;
     prompt+=`【特定健診の結果（直近3回、参考）】\n${tableText(p,3)}\n\n【サプリメントの服用について本人が相談したいこと】\n${concern.trim()||"（現在のサプリメントの構成・飲み合わせ・服用タイミング・個数について全体的に助言してほしい）"}\n\n`;
   }
+  if(doc.id==="ortho") prompt+=orthoText(p,kind==="y"?10:3);
   if(prev) prompt+=`【前回（${prev.created_at.slice(0,10)}）のあなたの助言の要旨】\n${prev.answer.slice(0,3000)}\n前回からの変化と、助言の継続・見直し点にも触れてください。\n\n`;
   prompt+=kind==="y"
     ?"次の見出しで、Markdownで回答してください。\n## 総合所見\n（この立場から見た全体像を3〜5行）\n## 気になる点への回答\n（本人が挙げた点に最初に、具体的に答える）\n## 検査項目ごとの所見\n（基準値を外れた項目と、推移に注意が必要な項目。数値と年次変化を引用する）\n## 改善すべき点と具体的な方法\n（優先順位をつけ、食事・運動・生活習慣などを実行できる形で）\n## 医療機関に相談すべき点\n（受診の目安、追加で受けるとよい検査）\n## 次回健診までの目標\n（数値目標を3つ程度）"
